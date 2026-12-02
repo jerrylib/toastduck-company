@@ -258,12 +258,12 @@ const Tmax = () => {
                       <a
                         target="__blank"
                         href={`https://www.toastduck.com/cn/products/${encodeURIComponent(
-                          item.orderId
+                          item.orderId.toLowerCase()
                         )}`}
                         className="text-sky-700 hover:text-sky-900 hover:underline"
-                        title={item.orderId}
+                        title={item.orderId.toLowerCase()}
                       >
-                        {item.orderId}
+                        {item.orderId.toLowerCase()}
                       </a>
                     </td>
                     <td className="px-3 py-1.5 text-xs md:text-sm font-semibold text-gray-800 whitespace-nowrap">
