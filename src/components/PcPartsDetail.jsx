@@ -12,6 +12,10 @@ import { PC_PARTS_DETAILS } from "../config/pc-parts-catalog";
 // parts carry neither.
 const PAGE_SIZE = 20;
 
+// 站点默认图：没有配置图片、或自定义图片加载失败时使用
+const DEFAULT_IMAGE =
+  "https://images.toastduck.com/default-01KPA529T747DE7ZV6D72A56TX.png";
+
 const formatPrice = (price) => {
   if (price == null || price === "") {
     return <span className="text-gray-400">On request</span>;
@@ -251,9 +255,12 @@ const PcPartsDetail = () => {
             <tbody>
               {currentData.length > 0 ? (
                 currentData.map((item, index) => {
-                  // 单条优先，其次用型号级主图做兜底（detail.image）
-                  const image = item.image || item.url || detail.image || "";
-                  const usable = image && !failedImages[image];
+                  // 单条优先，其次型号级主图（detail.image）；都没有或加载失败
+                  // 时回退到站点默认图，默认图本身也失败才显示占位块。
+                  const own = item.image || item.url || detail.image || "";
+                  const useDefault = !own || failedImages[own];
+                  const src = useDefault ? DEFAULT_IMAGE : own;
+                  const showImage = !(useDefault && failedImages[DEFAULT_IMAGE]);
                   return (
                     <tr
                       key={`${item.model}-${item.spec}-${index}`}
@@ -262,22 +269,22 @@ const PcPartsDetail = () => {
                       } hover:bg-sky-50 transition-colors duration-150`}
                     >
                       <td className="px-3 py-1.5">
-                        {usable ? (
+                        {showImage ? (
                           <button
                             type="button"
-                            onClick={() => openPreview(image)}
+                            onClick={() => openPreview(src)}
                             className="block cursor-zoom-in focus:outline-none"
                             title="Click to enlarge"
                           >
                             <img
-                              className="max-w-24 h-auto rounded border border-gray-200"
-                              src={image}
+                              className="max-w-24 max-h-32 h-auto w-auto object-contain rounded border border-gray-200"
+                              src={src}
                               alt={`${item.model} ${item.spec}`}
                               loading="lazy"
                               onError={() =>
                                 setFailedImages((prev) => ({
                                   ...prev,
-                                  [image]: true,
+                                  [src]: true,
                                 }))
                               }
                             />

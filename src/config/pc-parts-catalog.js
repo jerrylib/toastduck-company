@@ -27,6 +27,7 @@ export const PC_PARTS_CATALOG = {
 // `image` is optional (remote URL or a file under /public): it renders as the
 // row thumbnail on /pc-parts/<model> and opens in the lightbox on click. A
 // model-level `image` on the detail object is used when an item has none.
+// Items with no image (or a broken one) fall back to the site default image.
 export const PC_PARTS_DETAILS = {
   RAM: {
     title: "RAM",
