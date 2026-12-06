@@ -5,7 +5,10 @@ import {
   PRODUCTS_INDEX_SEO,
   SITE_URL,
 } from "../config/product-seo";
-import { PC_PARTS_INDEX_SEO } from "../config/pc-parts-catalog";
+import {
+  PC_PARTS_INDEX_SEO,
+  PC_PARTS_DETAIL_SEO,
+} from "../config/pc-parts-catalog";
 
 const HOME_SEO = {
   url: `${SITE_URL}/`,
@@ -84,6 +87,23 @@ export default function SeoSync() {
     if (location.pathname.replace(/\/+$/, "") === "/pc-parts") {
       applySEO(PC_PARTS_INDEX_SEO);
       return;
+    }
+    // /pc-parts/:model，如 /pc-parts/RAM
+    const pcPartsDetail = location.pathname.match(/^\/pc-parts\/(.+?)\/*$/);
+    if (pcPartsDetail) {
+      let name = pcPartsDetail[1];
+      try {
+        name = decodeURIComponent(name);
+      } catch {
+        // 非法转义序列，按原样比对
+      }
+      const key = Object.keys(PC_PARTS_DETAIL_SEO).find(
+        (k) => k.toLowerCase() === name.toLowerCase()
+      );
+      if (key) {
+        applySEO(PC_PARTS_DETAIL_SEO[key]);
+        return;
+      }
     }
     // default: home
     applySEO(HOME_SEO);

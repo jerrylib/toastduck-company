@@ -1,9 +1,13 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { PC_PARTS_CATALOG } from "../config/pc-parts-catalog";
+import {
+  PC_PARTS_CATALOG,
+  PC_PARTS_DETAILS,
+} from "../config/pc-parts-catalog";
 
 // PC parts listing, mirroring the /products page layout (ProductList.jsx):
-// brand tabs + a Model / Type table.
+// brand tabs + a Model / Type table. Models that have variants registered in
+// PC_PARTS_DETAILS show the variant count and link to /pc-parts/<model>.
 const PcPartsList = () => {
   const brands = Object.keys(PC_PARTS_CATALOG);
 
@@ -15,9 +19,10 @@ const PcPartsList = () => {
   });
   const navigate = useNavigate();
 
-  const handleClick = (path) => {
-    if (path) {
-      navigate(path);
+  // 与 /products 一致：点击型号进入明细页，列出该型号下所有规格与报价
+  const handleClick = (model) => {
+    if (PC_PARTS_DETAILS[model]) {
+      navigate(`/pc-parts/${encodeURIComponent(model)}`);
     }
   };
 
@@ -62,34 +67,47 @@ const PcPartsList = () => {
               </tr>
             </thead>
             <tbody>
-              {items.map((product, index) => (
-                <tr
-                  key={product.model}
-                  className={`border-b border-gray-100 ${
-                    index % 2 === 0 ? "bg-gray-50" : "bg-white"
-                  } hover:bg-sky-50 transition-colors duration-150`}
-                >
-                  <td
-                    className={`px-4 py-3 text-sm md:text-base font-medium ${
-                      product.path
-                        ? "text-blue-600 cursor-pointer underline"
-                        : "text-gray-800"
-                    }`}
-                    onClick={() => handleClick(product.path)}
+              {items.map((product, index) => {
+                const variants = PC_PARTS_DETAILS[product.model]?.items.length;
+                return (
+                  <tr
+                    key={`${product.model}-${index}`}
+                    className={`border-b border-gray-100 ${
+                      index % 2 === 0 ? "bg-gray-50" : "bg-white"
+                    } hover:bg-sky-50 transition-colors duration-150`}
                   >
-                    {product.model}
-                  </td>
-                  <td className="px-4 py-3 text-sm md:text-base text-gray-600">
-                    {product.type}
-                  </td>
-                </tr>
-              ))}
+                    <td
+                      className={`px-4 py-3 text-sm md:text-base font-medium ${
+                        variants
+                          ? "text-blue-600 cursor-pointer underline"
+                          : "text-gray-800"
+                      }`}
+                      onClick={() => handleClick(product.model)}
+                    >
+                      {product.model}
+                      {variants ? (
+                        <>
+                          {" ("}
+                          <span className="text-red-400 text-sm-0">
+                            {variants}
+                          </span>
+                          {")"}
+                        </>
+                      ) : null}
+                    </td>
+                    <td className="px-4 py-3 text-sm md:text-base text-gray-600">
+                      {product.type}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
 
         <p className="text-center text-gray-500 text-sm mt-6">
-          For more product information, please contact us.
+          Click a model to see all variants and reference prices. For more
+          product information, please contact us.
         </p>
       </div>
     </section>

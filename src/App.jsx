@@ -15,6 +15,7 @@ import {
   Modal,
   ProductList,
   PcPartsList,
+  PcPartsDetail,
   Tmax,
 } from "./components";
 import SeoSync from "./components/SeoSync";
@@ -149,6 +150,7 @@ function App() {
           <Route path="/products" element={<ProductList />} />
           <Route path="/products/:type" element={<Tmax />} />
           <Route path="/pc-parts" element={<PcPartsList />} />
+          <Route path="/pc-parts/:model" element={<PcPartsDetail />} />
         </Routes>
         <Footer />
       </div>
