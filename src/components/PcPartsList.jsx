@@ -36,6 +36,16 @@ const PcPartsList = () => {
   return (
     <section className="section-lg bg-default mt-[30px]">
       <div className="container mx-auto px-4">
+        {/* 页面标题（B 版内页统一样式） */}
+        <header className="tbx-head">
+          <span className="eyebrow">PC parts</span>
+          <h1>Components &amp; upgrades</h1>
+          <p>
+            RAM, storage, processors and graphics cards — new or used, tested before
+            dispatch. Click a category to see models and reference prices.
+          </p>
+        </header>
+
         {/* Tabs */}
         <div className="flex flex-wrap justify-center gap-2 md:gap-4 mb-8">
           {brands.map((brand) => (

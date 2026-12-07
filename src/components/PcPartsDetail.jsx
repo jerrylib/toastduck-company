@@ -173,6 +173,16 @@ const PcPartsDetail = () => {
   return (
     <section className="section-lg bg-default mt-[30px]">
       <div className="container mx-auto px-4">
+        {/* 页面标题（B 版内页统一样式） */}
+        <header className="tbx-head">
+          <span className="eyebrow">PC parts</span>
+          <h1>{decodeURIComponent(model || "Models")}</h1>
+          <p>
+            Condition, specification and reference price for each listing — ask us on
+            WhatsApp if you need a bulk quote.
+          </p>
+        </header>
+
         {/* Header：Back 按钮靠左，搜索框居中，同一行（与 Tmax 相同） */}
         <div className="relative mb-4 flex items-center justify-center">
           <Link
@@ -409,7 +419,7 @@ const PcPartsDetail = () => {
           </div>
         )}
 
-        <p className="text-center text-gray-500 text-xs md:text-sm mt-6">
+        <p className="text-center text-gray-500 text-xs md:text-sm mt-6 pt-4">
           Prices are for reference only. For actual quotes, please contact us.
         </p>
       </div>

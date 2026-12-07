@@ -84,7 +84,7 @@ const About = () => {
             <div className="thumbnail-classic">
               <a href="#">
                 <img
-                  src="/images/blog-image-1-420x317.jpg"
+                  src="https://images.toastduck.com/blog-image-1-420x317.jpg"
                   alt="Toastduck International Business Team - Our Professional Staff"
                   width="420"
                   height="317"

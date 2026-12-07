@@ -69,7 +69,7 @@ const Contact = () => {
       <section
         className="section-lg bg-accent bg-image text-center bg-overlay-darker py-12 md:py-16"
         style={{
-          backgroundImage: "url(/images/bg-image-8.jpg)",
+          backgroundImage: "url(https://images.toastduck.com/bg-image-8.jpg)",
           backgroundPosition: "center 10%",
           backgroundSize: "cover",
           backgroundRepeat: "no-repeat",

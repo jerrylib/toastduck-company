@@ -6,26 +6,40 @@ const Header = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const handleAnchorClick = (href, anchor) => {
-    if (location.pathname !== '/') {
-      navigate('/');
-      setTimeout(() => {
-        const element = document.getElementById(anchor);
-        if (element) element.scrollIntoView({ behavior: 'smooth' });
-      }, 300);
-    } else {
-      const element = document.getElementById(anchor);
-      if (element) element.scrollIntoView({ behavior: 'smooth' });
+  const scrollToAnchor = (anchor) => {
+    const element = document.getElementById(anchor);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return true;
     }
-    setIsMenuOpen(false);
+    return false;
   };
 
-  const handleNavClick = (item) => {
-    if (item.route) {
-      navigate(item.href);
-      setIsMenuOpen(false);
-    } else if (item.anchor) {
-      handleAnchorClick(item.href, item.anchor);
+  // 统一用真实 URL（/ # anchor），支持前进后退、刷新与分享
+  const handleAnchorClick = (event, anchor) => {
+    event.preventDefault();
+    setIsMenuOpen(false);
+
+    if (location.pathname !== '/') {
+      navigate(`/#${anchor}`);
+      // 等首页挂载后再滚动
+      setTimeout(() => scrollToAnchor(anchor), 320);
+      return;
+    }
+
+    // 同页：更新地址栏但不新增历史记录条目
+    window.history.replaceState(null, '', `/#${anchor}`);
+    scrollToAnchor(anchor);
+  };
+
+  const handleHomeClick = (event) => {
+    event.preventDefault();
+    setIsMenuOpen(false);
+    if (location.pathname !== '/') {
+      navigate('/');
+    } else {
+      window.history.replaceState(null, '', '/');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -38,15 +52,15 @@ const Header = () => {
   };
 
   const navItems = [
-    { href: '/', label: 'Home', anchor: 'home' },
+    { label: 'Home', anchor: 'home' },
     { href: 'https://www.toastduck.com', label: 'Store', external: true },
-    { href: '/', label: 'Services', anchor: 'services' },
-    { href: '/', label: 'About', anchor: 'about' },
-    { href: '/', label: 'Portfolio', anchor: 'gallery' },
-    { href: '/', label: 'Team', anchor: 'team' },
-    { href: '/', label: 'News', anchor: 'news' },
-    { href: '/', label: 'Clients', anchor: 'clients' },
-    { href: '/', label: 'Contacts', anchor: 'contacts' },
+    { label: 'Services', anchor: 'services' },
+    { label: 'About', anchor: 'about' },
+    { label: 'Portfolio', anchor: 'gallery' },
+    { label: 'Team', anchor: 'team' },
+    { label: 'News', anchor: 'news' },
+    { label: 'Clients', anchor: 'clients' },
+    { label: 'Contacts', anchor: 'contacts' },
   ];
 
   return (
@@ -58,9 +72,9 @@ const Header = () => {
         <div className="rd-navbar-wrap w-full h-[70px] md:h-[100px] flex items-center justify-between">
           {/* Logo */}
           <div className="rd-navbar-brand flex-shrink-0">
-            <a className="brand-name block" href="/">
+            <Link className="brand-name block" to="/" onClick={handleHomeClick}>
               <img
-                src="/images/toastduck_banner_3x_black.png"
+                src="https://images.toastduck.com/toastduck_banner_3x_black.png"
                 alt="Toastduck Logo"
                 width="120"
                 height="60"
@@ -73,7 +87,7 @@ const Header = () => {
               <span className="hidden text-2xl font-bold text-gray-800">
                 Toastduck Logo
               </span>
-            </a>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -108,19 +122,29 @@ const Header = () => {
                       {item.label}
                     </a>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick(item)}
-                      className="text-black content-center hover:text-sky-400 transition-colors duration-200 text-sm lg:text-base whitespace-nowrap bg-transparent border-0 p-0 cursor-pointer"
+                    <a
+                      href={`/#${item.anchor}`}
+                      onClick={(event) =>
+                        item.anchor === 'home'
+                          ? handleHomeClick(event)
+                          : handleAnchorClick(event, item.anchor)
+                      }
+                      className="text-black content-center hover:text-sky-400 transition-colors duration-200 text-sm lg:text-base whitespace-nowrap"
                     >
                       {item.label}
-                    </button>
+                    </a>
                   )}
                 </li>
               ))}
             </ul>
             <div className="rd-navbar-nav-wrap__element">
-              <a className="btn btn-gray-light-outline rd-none text-sm whitespace-nowrap" href="#">Get a quote</a>
+              <a
+                className="btn btn-gray-light-outline rd-none text-sm whitespace-nowrap"
+                href="/#contacts"
+                onClick={(event) => handleAnchorClick(event, 'contacts')}
+              >
+                Get a quote
+              </a>
             </div>
           </div>
 
@@ -145,18 +169,28 @@ const Header = () => {
                       {item.label}
                     </a>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick(item)}
-                      className="text-black hover:text-sky-400 transition-colors duration-200 text-lg bg-transparent border-0 p-0 cursor-pointer text-left"
+                    <a
+                      href={`/#${item.anchor}`}
+                      onClick={(event) =>
+                        item.anchor === 'home'
+                          ? handleHomeClick(event)
+                          : handleAnchorClick(event, item.anchor)
+                      }
+                      className="text-black hover:text-sky-400 transition-colors duration-200 text-lg text-left"
                     >
                       {item.label}
-                    </button>
+                    </a>
                   )}
                 </li>
               ))}
               <li className="flex pt-3">
-                <a className="btn btn-gray-light-outline text-base" href="#">Get a quote</a>
+                <a
+                  className="btn btn-gray-light-outline text-base"
+                  href="/#contacts"
+                  onClick={(event) => handleAnchorClick(event, 'contacts')}
+                >
+                  Get a quote
+                </a>
               </li>
             </ul>
           </div>

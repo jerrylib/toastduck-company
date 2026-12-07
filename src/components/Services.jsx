@@ -1,17 +1,17 @@
 const Services = () => {
   const services = [
     {
-      image: "/images/service-1-652x491.jpg",
+      image: "https://images.toastduck.com/service-1-652x491.jpg",
       title: "ABB Products Export",
       description: "We specialize in exporting a wide range of ABB electrical components including circuit breakers, relays, contactors, and automation solutions."
     },
     {
-      image: "/images/service-2-652x491.jpg",
+      image: "https://images.toastduck.com/service-2-652x491.jpg",
       title: "Schneider Electric Products",
       description: "Authorized exporter of Schneider Electric products including power distribution equipment, industrial automation, and building management systems."
     },
     {
-      image: "/images/service-3-652x491.jpg",
+      image: "https://images.toastduck.com/service-3-652x491.jpg",
       title: "Global Shipping & Logistics",
       description: "End-to-end logistics support including international freight, customs clearance, and reliable delivery to over 50 countries worldwide."
     }

@@ -3,7 +3,7 @@ import { socialLinks } from '../config/social';
 const Team = () => {
   const teamMembers = [
     {
-      image: "/images/avator1.png",
+      image: "https://images.toastduck.com/avator1.png",
       name: "Ferris",
       position: "CEO, Founder",
       socialLinks: [
@@ -14,7 +14,7 @@ const Team = () => {
       ],
     },
     {
-      image: "/images/avator3.png",
+      image: "https://images.toastduck.com/avator3.png",
       name: "Jenny",
       position: "E-commerce Operations Manager",
       socialLinks: [
@@ -28,7 +28,7 @@ const Team = () => {
   ]
     },
     {
-      image: "/images/avator2.jpg",
+      image: "https://images.toastduck.com/avator2.jpg",
       name: "Cassie",
       position: "Marketing Manager",
       socialLinks: [

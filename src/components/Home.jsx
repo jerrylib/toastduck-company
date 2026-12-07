@@ -1,30 +1,26 @@
 import React from 'react';
 import {
-  HeroSlider,
-  CallToAction,
-  Services,
-  About,
-  Portfolio,
-  Team,
-  News,
-  Testimonials,
-  Contact
+  HeroB,
+  StatsB,
+  ServicesB,
+  CatalogueB,
+  WhyB,
+  TeamB,
+  NewsroomB,
+  ContactB,
 } from './index';
 
-const Home = () => {
-  return (
-    <>
-      <HeroSlider />
-      <CallToAction />
-      <Services />
-      <About />
-      <Portfolio />
-      <Team />
-      <News />
-      <Testimonials />
-      <Contact />
-    </>
-  );
-};
+const Home = () => (
+  <>
+    <HeroB />
+    <StatsB />
+    <ServicesB />
+    <CatalogueB />
+    <WhyB />
+    <TeamB />
+    <NewsroomB />
+    <ContactB />
+  </>
+);
 
 export default Home;

@@ -1,0 +1,10 @@
+export { default as NavB } from './NavB';
+export { default as HeroB } from './HeroB';
+export { default as StatsB } from './StatsB';
+export { default as ServicesB } from './ServicesB';
+export { default as CatalogueB } from './CatalogueB';
+export { default as WhyB } from './WhyB';
+export { default as TeamB } from './TeamB';
+export { default as NewsroomB } from './NewsroomB';
+export { default as ContactB } from './ContactB';
+export { default as FooterB } from './FooterB';

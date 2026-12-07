@@ -90,7 +90,7 @@ const HeroSlider = () => {
           </div>
         </div>
         <div
-          className="swiper-slide context-dark bg-overlay-darker bg-[url(/images/slide-1.jpg)]"
+          className="swiper-slide context-dark bg-overlay-darker bg-[url(https://images.toastduck.com/slide-1.jpg)]"
           style={{display: current === 1 ? 'block' : 'none', maxHeight: '70vh', backgroundSize: 'cover', backgroundPosition: 'center', minHeight: '400px' }}
         >
           <div className="swiper-slide-caption text-start h-full flex">
@@ -114,7 +114,7 @@ const HeroSlider = () => {
           </div>
         </div>
         <div
-          className="swiper-slide context-dark bg-overlay-darker bg-[url(/images/slide-2.jpg)]"
+          className="swiper-slide context-dark bg-overlay-darker bg-[url(https://images.toastduck.com/slide-2.jpg)]"
           style={{display: current === 2 ? 'block' : 'none', maxHeight: '70vh', backgroundSize: 'cover', backgroundPosition: 'center', minHeight: '400px' }}
         >
           <div className="swiper-slide-caption text-center h-full flex">

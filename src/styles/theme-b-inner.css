@@ -1,0 +1,414 @@
+/* ============================================================
+   B 版内页样式：/products、/products/:type、/news、/news/:id、/pc-parts
+   只在 .tb-inner 作用域内生效，不影响首页
+   ============================================================ */
+
+.tb-inner {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  min-height: 60vh;
+}
+
+/* ---------- 版式骨架 ---------- */
+.tb-inner > section {
+  padding: 64px 0 96px;
+}
+
+.tb-inner .container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.tb-inner .section-lg {
+  padding-top: 64px;
+  padding-bottom: 96px;
+}
+
+/* ---------- 标题 / 正文 ---------- */
+.tb-inner h1,
+.tb-inner h2,
+.tb-inner h3,
+.tb-inner h4,
+.tb-inner h5,
+.tb-inner h6 {
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.tb-inner h1 { font-size: clamp(30px, 3.4vw, 44px); }
+.tb-inner h2 { font-size: clamp(26px, 2.6vw, 34px); }
+.tb-inner h3 { font-size: 20px; }
+
+.tb-inner p,
+.tb-inner li,
+.tb-inner td,
+.tb-inner th {
+  font-family: var(--sans);
+}
+
+.tb-inner a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.tb-inner a:hover {
+  color: #5d1a29;
+}
+
+/* ---------- 把 Tailwind 蓝色系拉回品牌色 ---------- */
+.tb-inner [class~="bg-sky-700"],
+.tb-inner [class~="bg-sky-600"],
+.tb-inner [class~="bg-sky-500"] {
+  background: var(--ink) !important;
+  color: #fff !important;
+}
+
+.tb-inner [class~="bg-sky-50"] {
+  background: #FDF3E4 !important;
+}
+
+.tb-inner [class~="border-sky-200"],
+.tb-inner [class~="border-sky-100"] {
+  border-color: var(--line) !important;
+}
+
+.tb-inner [class~="hover:bg-sky-50"]:hover,
+.tb-inner [class~="hover:bg-gray-200"]:hover {
+  background: #F6E7D0 !important;
+  color: var(--ink) !important;
+}
+
+.tb-inner [class~="text-sky-900"],
+.tb-inner [class~="text-sky-800"],
+.tb-inner [class~="text-sky-700"],
+.tb-inner [class~="text-sky-600"],
+.tb-inner [class~="text-sky-500"],
+.tb-inner [class~="text-sky-400"],
+.tb-inner [class~="text-blue-600"],
+.tb-inner [class~="text-blue-700"] {
+  color: var(--accent) !important;
+}
+
+.tb-inner [class~="text-gray-900"],
+.tb-inner [class~="text-gray-800"],
+.tb-inner [class~="text-gray-700"] {
+  color: var(--ink) !important;
+}
+
+.tb-inner [class~="text-gray-600"],
+.tb-inner [class~="text-gray-500"],
+.tb-inner [class~="text-gray-400"] {
+  color: var(--muted) !important;
+}
+
+.tb-inner [class~="text-red-400"],
+.tb-inner [class~="text-red-500"] {
+  color: var(--accent2) !important;
+}
+
+.tb-inner [class~="bg-gray-50"],
+.tb-inner [class~="bg-gray-100"] {
+  background: var(--surface) !important;
+}
+
+.tb-inner [class~="border-gray-100"],
+.tb-inner [class~="border-gray-200"],
+.tb-inner [class~="border-gray-300"] {
+  border-color: var(--line) !important;
+}
+
+.tb-inner [class~="bg-white"] {
+  background: var(--surface) !important;
+}
+
+/* ---------- 表格（产品型号清单） ---------- */
+.tb-inner table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: 0 18px 40px -32px rgba(43, 26, 28, 0.55);
+}
+
+.tb-inner thead th {
+  background: #F7EBD9 !important;
+  color: var(--ink) !important;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.tb-inner tbody td {
+  padding: 14px 20px;
+  border-bottom: 1px solid #F3E8DA;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.tb-inner tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tb-inner tbody tr:hover {
+  background: #FBF1E2 !important;
+}
+
+/* ---------- 品牌切换按钮 → pill ---------- */
+.tb-inner .flex > button,
+.tb-inner button[class*="rounded"] {
+  font-family: var(--sans);
+}
+
+.tb-inner .flex.justify-center > button {
+  border-radius: 999px !important;
+  padding: 11px 22px !important;
+  font-weight: 500 !important;
+  border: 1px solid transparent;
+}
+
+.tb-inner .flex.justify-center > button[class*="text-white"] {
+  box-shadow: 0 10px 22px -14px rgba(43, 26, 28, 0.8);
+}
+
+/* ---------- 新闻列表页 ---------- */
+.tbx-head {
+  max-width: 720px;
+  margin: 0 0 44px;
+}
+
+.tbx-head .eyebrow {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.tbx-head h1 {
+  margin: 0 0 12px;
+}
+
+.tbx-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+.tbx-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.tbx-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tbx-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 46px -34px rgba(43, 26, 28, 0.6);
+}
+
+.tbx-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 0;
+  padding: 0;
+  background: #F1E4D2;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.tbx-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.tbx-card:hover .tbx-cover img {
+  transform: scale(1.04);
+}
+
+.tbx-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px 22px 22px;
+}
+
+.tbx-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.tbx-meta b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tbx-meta i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.tbx-card h3 {
+  margin: 0 0 10px;
+  font-size: 18.5px;
+  line-height: 1.32;
+}
+
+.tbx-card p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.62;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tbx-more {
+  margin-top: auto;
+  align-self: flex-start;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.tbx-empty {
+  padding: 40px 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- 新闻详情 / 长文 ---------- */
+.tb-inner .post-classic-body,
+.tb-inner .post-classic-body p,
+.tb-inner .post-classic-body li {
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.8;
+  color: #4A3630;
+}
+
+.tb-inner .post-classic-body h2,
+.tb-inner .post-classic-body h3 {
+  margin-top: 34px;
+}
+
+.tb-inner .post-classic-body img {
+  border-radius: 14px;
+  margin: 22px 0;
+}
+
+.tb-inner .post-meta {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- 产品详情页内的卡片/分组标题 ---------- */
+.tb-inner .card,
+.tb-inner [class~="rounded-lg"][class~="bg-white"] {
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+/* ---------- 移动端 ---------- */
+@media (max-width: 1023px) {
+  .tbx-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .tb-inner > section,
+  .tb-inner .section-lg {
+    padding-top: 44px;
+    padding-bottom: 64px;
+  }
+
+  .tbx-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* 选中的品牌 pill 用勃艮第，而不是墨色 */
+.tb-inner .flex.justify-center > button[class*="bg-sky-700"] {
+  background: var(--accent) !important;
+  color: #fff !important;
+  border-color: var(--accent);
+  box-shadow: 0 12px 24px -16px rgba(122, 36, 55, 0.9);
+}
+
+/* 分页 / 按钮上的深色块统一成勃艮第（表头不受影响，上面的 thead th 规则更靠后） */
+.tb-inner a[class*="bg-sky-700"],
+.tb-inner button[class*="bg-sky-700"],
+.tb-inner a[class*="bg-sky-600"],
+.tb-inner button[class*="bg-sky-600"] {
+  background: var(--accent) !important;
+  color: #fff !important;
+}
+
+/* 长文段落与标题的呼吸感 */
+.tb-inner .post-classic-body p { margin: 0 0 14px; }
+.tb-inner .post-classic-body h2 { margin: 34px 0 10px; }
+.tb-inner .post-classic-body h3 { margin: 28px 0 8px; }
+.tb-inner .post-classic-body ul,
+.tb-inner .post-classic-body ol { margin: 0 0 14px 20px; padding: 0; }
+
+/* 返回链接统一成小号大写字距 */
+.tb-inner a[href="/news"] {
+  color: var(--accent) !important;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

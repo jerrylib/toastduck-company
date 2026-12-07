@@ -133,3 +133,8 @@
     }
   }
 }
+
+/* 固定头部高度补偿：锚点跳转后标题不被挡住 */
+section[id] {
+  scroll-margin-top: 96px;
+}

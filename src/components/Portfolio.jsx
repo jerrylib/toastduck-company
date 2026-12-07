@@ -1,27 +1,27 @@
 const Portfolio = () => {
   const products = [
     {
-      image: "/images/product1.webp",
+      image: "https://images.toastduck.com/product1.webp",
       title: "ABB SACET1N160 series",
     },
     {
-      image: "/images/product2.webp",
+      image: "https://images.toastduck.com/product2.webp",
       title: "ABB Leakage circuit breaker",
     },
     {
-      image: "/images/product3.webp",
+      image: "https://images.toastduck.com/product3.webp",
       title: "ABB XT series",
     },
     {
-      image: "/images/product4.webp",
+      image: "https://images.toastduck.com/product4.webp",
       title: "Schneider Leakage circuit breaker",
     },
     {
-      image: "/images/product5.webp",
+      image: "https://images.toastduck.com/product5.webp",
       title: "ABB F200 series",
     },
     {
-      image: "/images/product6.png",
+      image: "https://images.toastduck.com/product6.png",
       title: "Siemens series",
     }
   ];
