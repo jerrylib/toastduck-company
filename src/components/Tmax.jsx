@@ -258,7 +258,7 @@ const Tmax = () => {
                         title="Click to enlarge"
                       >
                         <img
-                          className="max-w-24 h-auto rounded border border-gray-200"
+                          className="w-16 h-16 object-contain rounded border border-gray-200 bg-white"
                           src={item.url}
                           alt="thumbnail"
                         />
