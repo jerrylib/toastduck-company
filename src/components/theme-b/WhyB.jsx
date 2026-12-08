@@ -54,8 +54,8 @@ const WhyB = () => (
           sports equipment. Industrial electrical parts are where we are strongest — and where our
           clients keep coming back.
         </p>
-        <a className="btn btn-line" href="mailto:ferrislee2024@163.com" style={{ marginTop: 26 }}>
-          About the company
+        <a className="btn btn-line" href="#contact-form" style={{ marginTop: 26 }}>
+          Contact Us
         </a>
       </div>
 
