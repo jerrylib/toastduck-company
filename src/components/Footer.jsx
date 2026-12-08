@@ -1,9 +1,7 @@
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { socialLinks } from '../config/social';
 
 const Footer = () => {
-  const navigate = useNavigate();
-
   const navLinks = [
     { text: "Home", href: "/", anchor: "home" },
     { text: "Services", href: "/", anchor: "services" },
@@ -13,23 +11,6 @@ const Footer = () => {
     { text: "News", href: "/news", route: true },
     { text: "Contact", href: "/", anchor: "contacts" }
   ];
-
-  const handleNavClick = (link) => {
-    if (link.route) {
-      navigate(link.href);
-    } else if (link.anchor) {
-      if (window.location.pathname !== '/') {
-        navigate('/');
-        setTimeout(() => {
-          const element = document.getElementById(link.anchor);
-          if (element) element.scrollIntoView({ behavior: 'smooth' });
-        }, 300);
-      } else {
-        const element = document.getElementById(link.anchor);
-        if (element) element.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  };
 
   const quickLinks = [
     { text: "Privacy Policy", href: "#" },
@@ -46,9 +27,9 @@ const Footer = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {/* Company Info */}
             <div className="lg:col-span-2">
-              <a className="brand mb-6 inline-block" href="/">
+              <Link className="brand mb-6 inline-block" to="/">
                 <img 
-                  src="/images/toastduck_banner_3x.png" 
+                  src="https://images.toastduck.com/toastduck_banner_3x.png" 
                   alt="Toastduck Logo" 
                   width="176" 
                   height="88"
@@ -61,7 +42,7 @@ const Footer = () => {
                 <span className="hidden text-2xl font-bold text-white">
                   Toastduck Logo
                 </span>
-              </a>
+              </Link>
               <p className="text-slate-300 mb-6 max-w-md leading-relaxed">
                 Toastduck International Business Co., Limited is a professional international business enterprise 
                 dedicated to delivering high-quality products and exceptional service to clients worldwide.
@@ -115,13 +96,12 @@ const Footer = () => {
               <ul className="space-y-3">
                 {navLinks.map((link, index) => (
                   <li key={index}>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick(link)}
-                      className="text-slate-300 hover:text-white transition-colors duration-300 bg-transparent border-0 p-0 cursor-pointer text-left"
+                    <Link
+                      to={link.route ? link.href : `/#${link.anchor}`}
+                      className="text-slate-300 hover:text-white transition-colors duration-300"
                     >
                       {link.text}
-                    </button>
+                    </Link>
                   </li>
                 ))}
               </ul>

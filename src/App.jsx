@@ -1,24 +1,29 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   BrowserRouter as Router,
   Routes,
   Route,
+  Navigate,
+  useLocation,
   useNavigate,
 } from "react-router-dom";
 import {
   Preloader,
-  Header,
   Home,
+  NavB,
+  FooterB,
   NewsList,
   NewsDetail,
-  Footer,
   Modal,
   ProductList,
   PcPartsList,
+  PcPartsDetail,
   Tmax,
 } from "./components";
 import SeoSync from "./components/SeoSync";
 import "./App.css";
+import "./styles/theme-b.css";
+import "./styles/theme-b-inner.css";
 
 import { HashRedirect } from "./HashRedirect";
 
@@ -134,23 +139,61 @@ function WhatsappButton(props) {
   );
 }
 
+// 让 /#services 这类带锚点的地址在刷新、直达、前进后退时都能滚到对应区块；
+// 不带锚点的页面切换则回到顶部。
+function ScrollToHash() {
+  const location = useLocation();
+
+  useEffect(() => {
+    const { hash } = location;
+
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return undefined;
+    }
+
+    const id = decodeURIComponent(hash.slice(1));
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      const element = document.getElementById(id);
+      tries += 1;
+      if (element) {
+        window.clearInterval(timer);
+        element.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (tries > 20) {
+        window.clearInterval(timer);
+      }
+    }, 80);
+
+    return () => window.clearInterval(timer);
+  }, [location.key, location.pathname, location.hash]);
+
+  return null;
+}
+
 function App() {
+  // 内页统一套一层 .tb-inner，让 theme-b-inner.css 只在子页面里生效
+  const inner = (element) => <div className="tb-inner">{element}</div>;
+
   return (
     <Router>
       <SeoSync />
-      <Preloader />
-      <div className="page w-full m-0 p-0 pt-[70px] md:pt-0">
-        <Header />
+      <ScrollToHash />
+      <div className="page tb w-full m-0 p-0">
+        <NavB />
         <HashRedirect />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/news" element={<NewsList />} />
-          <Route path="/news/:id" element={<NewsDetail />} />
-          <Route path="/products" element={<ProductList />} />
-          <Route path="/products/:type" element={<Tmax />} />
-          <Route path="/pc-parts" element={<PcPartsList />} />
+          <Route path="/news" element={inner(<NewsList />)} />
+          <Route path="/news/:id" element={inner(<NewsDetail />)} />
+          <Route path="/products" element={inner(<ProductList />)} />
+          <Route path="/products/:type" element={inner(<Tmax />)} />
+          <Route path="/pc-parts" element={inner(<PcPartsList />)} />
+          <Route path="/pc-parts/:model" element={inner(<PcPartsDetail />)} />
+          {/* 未知路径不再白屏，回首页 */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-        <Footer />
+        <FooterB />
       </div>
       <Modal />
       <div className="snackbars" id="form-output-global"></div>
@@ -159,7 +202,7 @@ function App() {
       <WhatsappButton
         number="8613459831691"
         name="Doris"
-        passClassName="bottom-[260px]"
+        passClassName="ui-whatsapp-doris"
       />
       <WhatsappButton number="8613859190905" name="Cassie" />
       <ProductsButton />

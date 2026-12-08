@@ -10,7 +10,11 @@ import {
   getProductSEO,
   PRODUCTS_INDEX_SEO,
 } from "../src/config/product-seo.js";
-import { PC_PARTS_INDEX_SEO } from "../src/config/pc-parts-catalog.js";
+import {
+  PC_PARTS_INDEX_SEO,
+  PC_PARTS_DETAILS,
+  PC_PARTS_DETAIL_SEO,
+} from "../src/config/pc-parts-catalog.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const distDir = join(__dirname, "..", "dist");
@@ -247,6 +251,45 @@ function renderStaticNewsBody(article) {
   </div>`;
 }
 
+// 生成 /pc-parts/:model 的静态正文：型号、规格、参考价表格。
+// 只要该型号有一张图，就在静态表格里带上 Image 列，方便图片搜索抓取。
+function renderStaticPcPartsBody({
+  title,
+  subtitle,
+  condition,
+  items,
+  image: modelImage,
+}) {
+  const hasImage = Boolean(modelImage) || items.some((it) => it.image || it.url);
+  const rows = items
+    .map((it) => {
+      const src = it.image || it.url || modelImage || "";
+      const imageCell = hasImage
+        ? `<td>${src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(`${it.model} ${it.spec}`)}" width="96">` : "&mdash;"}</td>`
+        : "";
+      return `<tr>${imageCell}<td>${escapeHtml(it.model)}</td><td>${escapeHtml(
+        it.spec,
+      )}</td><td>${it.price == null || it.price === "" ? "On request" : escapeHtml(it.price)}</td></tr>`;
+    })
+    .join("\n");
+  const imageHead = hasImage ? "<th>Image</th>" : "";
+  return `
+  <div id="root">
+    <h1>${escapeHtml(title)} – ${escapeHtml(subtitle)}</h1>
+    <p>${escapeHtml(condition)} ${escapeHtml(
+      title,
+    )} supplied by Toastduck International. The table below lists every variant with a reference price in CNY per piece.</p>
+    <table>
+      <thead><tr>${imageHead}<th>Model</th><th>Specification</th><th>Price (CNY/pcs)</th></tr></thead>
+      <tbody>
+${rows}
+      </tbody>
+    </table>
+    <p>Prices are for reference only. For an actual quote, email <a href="mailto:info@toastduck.com">info@toastduck.com</a> or use the website contact form.</p>
+    <p><a href="${SITE_URL}/pc-parts">Back to all PC parts</a></p>
+  </div>`;
+}
+
 function renderPage(template, { url, title, description }) {
   let html = template;
   html = setCanonical(html, url);
@@ -271,7 +314,7 @@ function writeHtml(relativePath, html) {
   console.log("  wrote", relativePath);
 }
 
-function buildSitemap(productRoutes, newsRoutes) {
+function buildSitemap(productRoutes, newsRoutes, pcPartsRoutes = []) {
   const urls = [];
   urls.push({ loc: `${SITE_URL}/`, priority: "0.8", changefreq: "weekly" });
   urls.push({ loc: `${SITE_URL}/news`, priority: "0.6", changefreq: "daily" });
@@ -279,6 +322,9 @@ function buildSitemap(productRoutes, newsRoutes) {
   urls.push({ loc: `${SITE_URL}/pc-parts`, priority: "0.7", changefreq: "weekly" });
   for (const r of productRoutes) {
     urls.push({ loc: r.url, priority: "0.8", changefreq: "weekly" });
+  }
+  for (const r of pcPartsRoutes) {
+    urls.push({ loc: r.url, priority: "0.6", changefreq: "weekly" });
   }
   for (const r of newsRoutes || []) {
     urls.push({ loc: r.url, priority: "0.5", changefreq: "weekly" });
@@ -328,6 +374,15 @@ async function main() {
   // /pc-parts index page
   const pcPartsIndexHtml = renderPage(template, PC_PARTS_INDEX_SEO);
   writeHtml("pc-parts/index.html", pcPartsIndexHtml);
+
+  // /pc-parts/:model pages（静态正文，列出该型号下所有规格与参考价）
+  const pcPartsRoutes = Object.keys(PC_PARTS_DETAILS).map((model) => {
+    const detail = PC_PARTS_DETAILS[model];
+    let html = renderPage(template, PC_PARTS_DETAIL_SEO[model]);
+    html = injectBody(html, renderStaticPcPartsBody(detail));
+    writeHtml(`pc-parts/${model}/index.html`, html);
+    return PC_PARTS_DETAIL_SEO[model];
+  });
 
   // /products/:type pages (static body + Product schema)
   for (const route of productRoutes) {
@@ -385,10 +440,10 @@ async function main() {
   }
 
   // sitemap.xml
-  const sitemap = buildSitemap(productRoutes, newsRoutes);
+  const sitemap = buildSitemap(productRoutes, newsRoutes, pcPartsRoutes);
   writeFileSync(join(distDir, "sitemap.xml"), sitemap, "utf-8");
   console.log(
-    `  wrote sitemap.xml (${productRoutes.length + 4 + newsRoutes.length} URLs)`,
+    `  wrote sitemap.xml (${productRoutes.length + pcPartsRoutes.length + 4 + newsRoutes.length} URLs)`,
   );
 
   console.log("Post-build SEO prerender complete.");

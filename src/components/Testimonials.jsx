@@ -4,12 +4,12 @@ const Testimonials = () => {
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
 
   const companies = [
-    { image: "/images/company-1-126x102.png", width: "126", height: "102", name: "Company 1" },
-    { image: "/images/company-2-134x102.png", width: "134", height: "102", name: "Company 2" },
-    { image: "/images/company-3-132x102.png", width: "132", height: "102", name: "Company 3" },
-    { image: "/images/company-4-126x102.png", width: "126", height: "102", name: "Company 4" },
-    { image: "/images/company-5-138x102.png", width: "138", height: "102", name: "Company 5" },
-    { image: "/images/company-6-143x102.png", width: "143", height: "102", name: "Company 6" }
+    { image: "https://images.toastduck.com/company-1-126x102.png", width: "126", height: "102", name: "Company 1" },
+    { image: "https://images.toastduck.com/company-2-134x102.png", width: "134", height: "102", name: "Company 2" },
+    { image: "https://images.toastduck.com/company-3-132x102.png", width: "132", height: "102", name: "Company 3" },
+    { image: "https://images.toastduck.com/company-4-126x102.png", width: "126", height: "102", name: "Company 4" },
+    { image: "https://images.toastduck.com/company-5-138x102.png", width: "138", height: "102", name: "Company 5" },
+    { image: "https://images.toastduck.com/company-6-143x102.png", width: "143", height: "102", name: "Company 6" }
   ];
 
   const testimonials = [
@@ -17,19 +17,19 @@ const Testimonials = () => {
       text: "My cooperation with your team helped me understand that you really care about your clients - it has already been proven by a lot of positive reviews - and that's why I chose you. Your reliable solutions helped me improve my business plan in no time!",
       author: "Jane Smith",
       position: "Customer",
-      image: "/images/testimonials-1-120x120.jpg"
+      image: "https://images.toastduck.com/testimonials-1-120x120.jpg"
     },
     {
       text: "Working with Toastduck has been an exceptional experience. Their professional approach and attention to detail helped us achieve our business goals faster than we expected. Highly recommended!",
       author: "Michael Johnson",
       position: "CEO, Tech Solutions",
-      image: "/images/testimonials-2-120x120.jpg"
+      image: "https://images.toastduck.com/testimonials-2-120x120.jpg"
     },
     {
       text: "The quality of products and services provided by Toastduck is outstanding. They have been our trusted partner for over two years, and we couldn't be happier with the results.",
       author: "Sarah Wilson",
       position: "Operations Manager",
-      image: "/images/testimonials-3-120x120.jpg"
+      image: "https://images.toastduck.com/testimonials-3-120x120.jpg"
     }
   ];
 

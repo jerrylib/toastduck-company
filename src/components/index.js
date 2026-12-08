@@ -16,4 +16,16 @@ export { default as Preloader } from "./Preloader";
 export { default as Home } from "./Home";
 export { default as ProductList } from "./ProductList";
 export { default as PcPartsList } from "./PcPartsList";
+export { default as PcPartsDetail } from "./PcPartsDetail";
 export { default as Tmax } from "./Tmax";
+// 方案 B（Toast & Burgundy）组件
+export { default as NavB } from "./theme-b/NavB";
+export { default as FooterB } from "./theme-b/FooterB";
+export { default as HeroB } from "./theme-b/HeroB";
+export { default as StatsB } from "./theme-b/StatsB";
+export { default as ServicesB } from "./theme-b/ServicesB";
+export { default as CatalogueB } from "./theme-b/CatalogueB";
+export { default as WhyB } from "./theme-b/WhyB";
+export { default as TeamB } from "./theme-b/TeamB";
+export { default as NewsroomB } from "./theme-b/NewsroomB";
+export { default as ContactB } from "./theme-b/ContactB";

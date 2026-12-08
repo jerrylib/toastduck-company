@@ -5,7 +5,7 @@ const NEW_PRODUCTS_URL = "https://www.toastduck.com/products";
 const ProductPageNotice = () => (
   <div
     role="status"
-    className="mb-8 rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-center text-sm md:text-base text-sky-900"
+    className="mb-8 rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-center text-sm md:text-base text-sky-900 hidden"
   >
     <span className="font-medium">A new product page is now live.</span>{" "}
     <span>

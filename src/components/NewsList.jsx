@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const NewsList = () => {
   const [newsItems, setNewsItems] = useState([]);
@@ -43,84 +43,68 @@ const NewsList = () => {
     navigate(`/news/${encodeURIComponent(article.url)}`, { state: { article } });
   };
 
-  if (loading) {
-    return (
-      <section className="section-lg bg-gray-50">
-        <div className="container px-4">
-          <div className="text-center text-gray-500 py-10">Loading...</div>
-        </div>
-      </section>
-    );
-  }
+  const head = (
+    <header className="tbx-head">
+      <span className="eyebrow">Newsroom</span>
+      <h1>News &amp; product notes</h1>
+      <p>
+        Product launches, price changes and short buying guides from our Kwun Tong
+        desk — the things that actually change your order.
+      </p>
+    </header>
+  );
 
-  if (error) {
+  if (loading || error) {
     return (
-      <section className="section-lg bg-gray-50">
-        <div className="container px-4">
-          <div className="text-center text-gray-400 py-10">Failed to load news</div>
+      <section>
+        <div className="container">
+          {head}
+          <div className="tbx-empty">
+            {loading ? 'Loading…' : 'News is temporarily unavailable. Please check back soon.'}
+          </div>
         </div>
       </section>
     );
   }
 
   return (
-    <section className="section-lg bg-gray-50">
-      <div className="container px-4">
-        <div className="row hidden">
-          <div className="col-sm-12 text-center mb-10">
-            <h4 className="heading-decorated text-2xl md:text-3xl font-semibold text-gray-800 relative">
-              News
-            </h4>
-          </div>
-        </div>
-        <div className="row row-60">
+    <section>
+      <div className="container">
+        {head}
+        <div className="tbx-grid">
           {newsItems.map((item, index) => (
-            <div key={index} className="col-12 mb-6">
-              <article className="post-classic post-minimal flex flex-col md:flex-row gap-4">
+            <article key={item.url || index} className="tbx-card">
+              <button
+                type="button"
+                className="tbx-cover"
+                onClick={() => handleArticleClick(item)}
+                aria-label={item.title}
+              >
+                <img
+                  src={item.urlToImage}
+                  alt={item.title}
+                  width="640"
+                  height="400"
+                  loading="lazy"
+                />
+              </button>
+              <div className="tbx-body">
+                <div className="tbx-meta">
+                  <b>{item.category || 'News'}</b>
+                  <i />
+                  <span>{item.publishedAt?.split('T')[0]}</span>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.description || item.summary}</p>
                 <button
                   type="button"
+                  className="tbx-more"
                   onClick={() => handleArticleClick(item)}
-                  className="post-minimal-image block w-full md:w-[200px] flex-shrink-0"
                 >
-                  <img
-                    src={item.urlToImage}
-                    alt={item.title}
-                    width="200"
-                    height="150"
-                    className="w-full h-[150px] object-cover rounded-lg"
-                  />
+                  Read article →
                 </button>
-                <div className="flex-1 flex flex-col">
-                  <div className="post-classic-title">
-                    <h6 className="m-0 text-lg leading-snug">
-                      <button
-                        type="button"
-                        onClick={() => handleArticleClick(item)}
-                        className="no-underline text-gray-800 font-semibold text-left bg-transparent border-0 p-0 cursor-pointer"
-                      >
-                        {item.title}
-                      </button>
-                    </h6>
-                  </div>
-                  <div className="post-meta text-sm text-gray-600 mt-2">
-                    <div className="group flex flex-wrap gap-2">
-                      <span className="no-underline text-sky-400">
-                        <time>{item.publishedAt?.split('T')[0]}</time>
-                      </span>
-                      <span className="text-gray-400">|</span>
-                      <span className="meta-author no-underline text-gray-400">
-                        by {item.author || item.source?.name}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="post-classic-body flex-1 mt-3">
-                    <p className="m-0 text-sm leading-relaxed text-gray-700">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              </article>
-            </div>
+              </div>
+            </article>
           ))}
         </div>
       </div>

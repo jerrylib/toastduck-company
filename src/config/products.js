@@ -50,7 +50,7 @@ import MINASA6 from "./minis-a6";
 import NXB63 from "./nxb-63";
 import NB1_63 from "./nb1-63";
 import NB1_63DC from "./NB1-63DC";
-import NB7 from "./nb7";
+import NB7 from "./NB7";
 import NXB125 from "./nxb-125";
 import nb1_63h from "./nb1-63h";
 import S200 from "./S200";
