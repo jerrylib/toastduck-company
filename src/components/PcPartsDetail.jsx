@@ -309,8 +309,11 @@ const PcPartsDetail = () => {
                       <td className="px-3 py-1.5 text-xs md:text-sm text-gray-600 font-mono">
                         <div className="whitespace-nowrap">{item.spec}</div>
                       </td>
-                      <td className="px-3 py-1.5 text-xs md:text-sm text-right whitespace-nowrap">
+                      {/* <td className="px-3 py-1.5 text-xs md:text-sm text-right whitespace-nowrap">
                         {formatPrice(item.price)}
+                      </td> */}
+                      <td className="px-3 py-1.5 text-xs md:text-sm text-right whitespace-nowrap ">
+                        <a target="__blank" href="https://www.toastduck.com/cn/categories/pc-parts" className="text-blue-600 cursor-pointer">View</a>
                       </td>
                     </tr>
                   );
