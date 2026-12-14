@@ -12,10 +12,9 @@ import {
 
 const HOME_SEO = {
   url: `${SITE_URL}/`,
-  title:
-    "Toastduck International – Import & Export International Business in Hong Kong",
+  title: "Industrial Electrical Components Supplier | Toastduck International",
   description:
-    "Toastduck International Business Co., Limited is a Hong Kong-based international business specializing in e-commerce products, electronic components, hardware, clothing, footwear, bags, and sports equipment. Serving global clients.",
+    "Explore ABB, Schneider Electric and Siemens industrial electrical components, including circuit breakers, PLCs, variable frequency drives and contactors. Contact Toastduck International for product information.",
 };
 
 const NEWS_SEO = {

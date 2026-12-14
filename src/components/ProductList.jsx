@@ -41,8 +41,8 @@ const ProductList = () => {
           <span className="eyebrow">Catalogue</span>
           <h1>Product index</h1>
           <p>
-            Models we hold or source regularly — pick a brand to browse the range.
-            Every listing is checked against the manufacturer datasheet before it ships.
+            Browse industrial electrical products by brand and model. The catalogue includes
+            circuit breakers, variable frequency drives, PLCs, contactors and related products.
           </p>
         </header>
 
