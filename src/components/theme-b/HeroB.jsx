@@ -4,11 +4,12 @@ const HeroB = () => (
       <div className="hero-copy">
         <span className="eyebrow">Hong Kong · Industrial Electrical Export</span>
         <h1>
-          ABB &amp; Schneider Electric, exported with <em>confidence</em>.
+          ABB, Schneider Electric &amp; Siemens <em>electrical products</em>.
         </h1>
         <p className="lead">
-          Breakers, contactors, drives and PLCs shipped from Hong Kong to more than fifty
-          countries — with the documents, the packing and the follow-up handled for you.
+          Browse industrial circuit breakers, contactors, variable frequency drives and PLCs
+          across our product catalogue. Contact us with a model number or parts list for
+          product information.
         </p>
         <div className="hero-actions">
           <a className="btn btn-primary" href="/#services">
@@ -18,7 +19,7 @@ const HeroB = () => (
             Get in Touch
           </a>
         </div>
-        <div className="hero-note">Original parts · 24h quotation · DDP / CIF terms</div>
+        <div className="hero-note">ABB · Schneider Electric · Siemens</div>
       </div>
 
       <div className="hero-media">

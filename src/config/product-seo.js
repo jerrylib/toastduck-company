@@ -20,7 +20,6 @@ const TYPE_LABELS = {
   touchscreen: { short: "HMI", long: "HMI touch panels" },
   "Servo motor": { short: "Servo", long: "servo motors and drives" },
 };
-
 // Derived from the single source of truth (PRODUCT_CATALOG) into the
 // { brand, items } array shape consumed by getProductSEO() below.
 export const BRAND_PRODUCTS = Object.entries(PRODUCT_CATALOG).map(
@@ -54,5 +53,5 @@ export const PRODUCTS_INDEX_SEO = {
   title:
     "Industrial Electrical Products Catalog | ABB, Schneider, Siemens, Chint | Toastduck",
   description:
-    "Browse industrial electrical products: molded case and miniature circuit breakers, variable frequency drives (VFD), PLCs, contactors and servo motors from ABB, Schneider Electric, Siemens, Chint, DELIXI and Panasonic.",
+    "Browse ABB, Schneider Electric and Siemens industrial electrical products, including circuit breakers, variable frequency drives (VFD), PLCs and contactors. Explore models and request product information from Toastduck International.",
 };
