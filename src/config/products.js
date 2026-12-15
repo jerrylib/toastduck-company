@@ -72,8 +72,10 @@ import threert5 from './three-rt5'
 import CDM10 from './CDM10'
 import NS from './NS'
 import NSX from './NSX'
+import A9PRO from './A9PRO'
 
 const obj = {
+  A9PRO,
   NS,
   NSX,
   CDM10,

@@ -61,6 +61,7 @@ export const PRODUCT_CATALOG = {
     { model: "NS", type: "Molded case circuit breaker" },
     { model: "NSX", type: "Molded case circuit breaker" },
     { model: "LC1D", type: "AC contactor" },
+    { model: "A9PRO", type: "Miniature circuit breaker" },
     { model: "ATV12", type: "VFD" },
     { model: "ATV610", type: "VFD" },
     { model: "ATV320", type: "VFD" },
