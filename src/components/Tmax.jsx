@@ -156,8 +156,9 @@ const Tmax = () => {
           <span className="eyebrow">Catalogue</span>
           <h1>{decodeURIComponent(type || "Products")}</h1>
           <p>
-            {filtered.length} models with reference prices in CNY per piece — final
-            quote follows quantity, packing and destination port.
+            Browse {filtered.length} {type} product models, specifications and indicative CNY prices. Compare
+            model or order codes, check available options and request a supplier quote;
+            final pricing depends on quantity, packing and destination port.
           </p>
         </header>
 

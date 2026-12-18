@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import PRODUCTS from "../config/products";
 import { PRODUCT_CATALOG } from "../config/product-catalog";
 import ProductPageNotice from "./ProductPageNotice";
+import { SALES_BRANDS, SALES_CATEGORIES } from "../config/product-seo";
 
 const ProductList = () => {
   const brands = [
@@ -39,14 +40,51 @@ const ProductList = () => {
       <div className="container">
         <header className="tbx-head">
           <span className="eyebrow">Catalogue</span>
-          <h1>Product index</h1>
+          <h1>Industrial Electrical Products</h1>
           <p>
-            Browse industrial electrical products by brand and model. The catalogue includes
-            circuit breakers, variable frequency drives, PLCs, contactors and related products.
+            Source industrial electrical components and automation products by brand,
+            category or model. Browse specifications and indicative prices for listed models,
+            or contact us for a quote on other requirements.
           </p>
         </header>
 
         <ProductPageNotice />
+
+        <section className="mb-8" aria-labelledby="brands-we-supply">
+          <h2 id="brands-we-supply" className="text-xl font-semibold mb-2">
+            Brands we supply
+          </h2>
+          <p className="text-gray-600">
+            Ask us to confirm model availability, specifications and current pricing for
+            these brands.
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-2" aria-label="Supported brands">
+            {SALES_BRANDS.map((brand) => (
+              <li key={brand} className="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700">
+                {brand}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mb-8" aria-labelledby="product-categories">
+          <h2 id="product-categories" className="text-xl font-semibold mb-3">
+            Industrial product categories
+          </h2>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {SALES_CATEGORIES.map((category) => (
+              <li key={category.name} className="rounded-lg border border-gray-200 p-3">
+                <h3 className="font-medium text-gray-900">{category.name}</h3>
+                <p className="mt-1 text-sm text-gray-600">{category.terms}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-sm text-gray-600">
+            Looking for PLC, HMI, VFD or inverter prices, a soft starter, circuit breaker,
+            isolator, changeover switch, contactor, relay or limit switch? Send us the brand
+            and model number for availability and a quotation.
+          </p>
+        </section>
 
         {/* 品牌切换 */}
         <div className="flex flex-wrap justify-center gap-2 mb-8">
@@ -99,7 +137,8 @@ const ProductList = () => {
         </div>
 
         <p className="text-center text-gray-500 text-sm mt-6">
-          For more product information, please contact us.
+          Looking for an industrial electrical component by model, specification or brand?
+          Contact Toastduck for availability, datasheets and a quotation.
         </p>
       </div>
     </section>
