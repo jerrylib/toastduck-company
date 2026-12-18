@@ -9,7 +9,10 @@ import {
   SITE_URL,
   getProductSEO,
   PRODUCTS_INDEX_SEO,
+  SALES_BRANDS,
+  SALES_CATEGORIES,
 } from "../src/config/product-seo.js";
+import { PRODUCT_CATALOG } from "../src/config/product-catalog.js";
 import {
   PC_PARTS_INDEX_SEO,
   PC_PARTS_DETAILS,
@@ -39,7 +42,7 @@ const MODEL_TO_FILE = {
   S800: "s800.js", ACS880: "acs880.js", ACS580: "acs580.js", ACS550: "acs550.js",
   ACS530: "acs530.js", ACS510: "acs510.js", ACS180: "acs180.js", ACS380: "acs380.js",
   // Schneider
-  EZD: "EZD.js", CVS: "csv.js", LC1D: "LC1D.js", ATV12: "atv12.js",
+  EZD: "EZD.js", CVS: "CVS.js", LC1D: "LC1D.js", ATV12: "atv12.js",
   ATV610: "atv610.js", ATV320: "atv320.js", ATV600: "atv600.js",
   ATV340: "atv340.js", ATV900: "atv900.js", ATV630: "atv630.js",
   ATV930: "atv930.js", ATV310A: "atv310a.js", ATV212: "atv212.js",
@@ -210,6 +213,39 @@ ${tableHtml}
   </div>`;
 }
 
+function renderStaticProductsIndexBody() {
+  const brandList = SALES_BRANDS.map((brand) => `<li>${escapeHtml(brand)}</li>`).join("\n");
+  const categorySections = SALES_CATEGORIES.map((category) => {
+    const models = category.types
+      ? Object.entries(PRODUCT_CATALOG).flatMap(([brand, products]) =>
+          products
+            .filter((product) => category.types.includes(product.type))
+            .map((product) => ({ brand, ...product })),
+        )
+      : [];
+    const modelLinks = models.length
+      ? `<ul>\n${models
+          .map(
+            ({ brand, model }) =>
+              `      <li><a href="${SITE_URL}/products/${encodeURIComponent(model)}">${escapeHtml(brand)} ${escapeHtml(model)}</a></li>`,
+          )
+          .join("\n")}\n    </ul>`
+      : `<p>Contact us with your required brand and model for availability, specifications and a quotation.</p>`;
+    return `  <section>\n    <h2>${escapeHtml(category.name)}</h2>\n    <p>${escapeHtml(category.terms)}.</p>\n    ${modelLinks}\n  </section>`;
+  }).join("\n");
+
+  return `
+  <div id="root">
+    <h1>Industrial Electrical Products and Automation Components</h1>
+    <p>Source PLCs, HMIs, VFDs and inverters, soft starters, circuit breakers, isolators, changeover switches, contactors, relays and limit switches. Browse model specifications and indicative prices or request a quotation from Toastduck International.</p>
+    <h2>Brands we supply</h2>
+    <p>We support sourcing and product inquiries across leading industrial electrical and automation brands:</p>
+    <ul>${brandList}</ul>
+${categorySections}
+    <p>For an accurate quote, include the brand, complete model number, required quantity and destination.</p>
+  </div>`;
+}
+
 // 生成产品页 Product JSON-LD，插入 </head> 前。
 // image 必填（Google Product 富媒体结果要求），优先用首张产品图，无则回退品牌 banner。
 function renderProductJsonLd({ brand, model, type, url, description, price, image }) {
@@ -223,13 +259,13 @@ function renderProductJsonLd({ brand, model, type, url, description, price, imag
     brand: { "@type": "Brand", name: brand },
     sku: model,
     url,
-    offers: {
+    ...(price ? { offers: {
       "@type": "Offer",
       priceCurrency: "CNY",
       price,
-      availability: "https://schema.org/InStock",
+      availability: "https://schema.org/LimitedAvailability",
       url,
-    },
+    } } : {}),
   };
   return `<script type="application/ld+json">\n${JSON.stringify(
     data,
@@ -290,12 +326,16 @@ ${rows}
   </div>`;
 }
 
-function renderPage(template, { url, title, description }) {
+function renderPage(template, { url, title, description, keywords = [] }) {
   let html = template;
   html = setCanonical(html, url);
   html = setTitle(html, title);
   html = setMetaDescription(html, description);
   html = setOgMeta(html, { url, title, description });
+  html = html.replace(
+    /<meta\s+name="keywords"\s+content="[\s\S]*?"\s*\/>/,
+    `<meta name="keywords" content="${escapeHtml(keywords.join(", "))}" />`,
+  );
   return html;
 }
 
@@ -368,7 +408,10 @@ async function main() {
   console.log(`Prerendering ${productRoutes.length} product routes...`);
 
   // /products index page
-  const productsIndexHtml = renderPage(template, PRODUCTS_INDEX_SEO);
+  const productsIndexHtml = injectBody(
+    renderPage(template, PRODUCTS_INDEX_SEO),
+    renderStaticProductsIndexBody(),
+  );
   writeHtml("products/index.html", productsIndexHtml);
 
   // /pc-parts index page
@@ -394,6 +437,7 @@ async function main() {
       url: route.url,
       title: route.title,
       description: route.description,
+      keywords: route.searchTerms,
     });
     html = injectBody(
       html,
