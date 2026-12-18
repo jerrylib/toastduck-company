@@ -79,6 +79,23 @@ export default function SeoSync() {
       }
       return;
     }
+    const newsDetail = location.pathname.match(/^\/news\/([^/]+)\/*$/);
+    if (newsDetail) {
+      let active = true;
+      fetch("/news/data.json")
+        .then((response) => response.ok ? response.json() : null)
+        .then((data) => {
+          const article = data?.articles?.find((item) => encodeURIComponent(item.url) === newsDetail[1] || item.url === newsDetail[1]);
+          if (!active || !article) return;
+          applySEO({
+            url: `${SITE_URL}/news/${encodeURIComponent(article.url)}`,
+            title: `${article.title} | Toastduck`,
+            description: (article.description || article.title).slice(0, 160),
+          });
+        })
+        .catch(() => {});
+      return () => { active = false; };
+    }
     if (location.pathname.startsWith("/news")) {
       applySEO(NEWS_SEO);
       return;

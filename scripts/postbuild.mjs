@@ -263,7 +263,6 @@ function renderProductJsonLd({ brand, model, type, url, description, price, imag
       "@type": "Offer",
       priceCurrency: "CNY",
       price,
-      availability: "https://schema.org/LimitedAvailability",
       url,
     } } : {}),
   };
@@ -443,6 +442,14 @@ async function main() {
       html,
       renderStaticProductBody({ ...route, items }),
     );
+    html = injectJsonLd(html, `<script type="application/ld+json">${JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Products", item: `${SITE_URL}/products` },
+        { "@type": "ListItem", position: 2, name: `${route.brand} ${route.model}`, item: route.url },
+      ],
+    }).replace(/</g, "\\u003c")}</script>`);
     html = injectJsonLd(
       html,
       renderProductJsonLd({ ...route, price: firstPrice, image: firstImage }),

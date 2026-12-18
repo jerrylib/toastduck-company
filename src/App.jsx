@@ -3,7 +3,6 @@ import {
   BrowserRouter as Router,
   Routes,
   Route,
-  Navigate,
   useLocation,
   useNavigate,
 } from "react-router-dom";
@@ -191,7 +190,7 @@ function App() {
           <Route path="/pc-parts" element={inner(<PcPartsList />)} />
           <Route path="/pc-parts/:model" element={inner(<PcPartsDetail />)} />
           {/* 未知路径不再白屏，回首页 */}
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={inner(<main><h1>Page not found</h1><a href="/">Return home</a></main>)} />
         </Routes>
         <FooterB />
       </div>
