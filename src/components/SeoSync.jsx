@@ -1,3 +1,4 @@
+import { brands } from "../config/catalog-links";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import {
@@ -18,7 +19,7 @@ const HOME_SEO = {
 };
 
 const NEWS_SEO = {
-  url: `${SITE_URL}/news`,
+  url: `${SITE_URL}/news/`,
   title: "News & Updates | Toastduck International",
   description:
     "Latest news, product updates and company announcements from Toastduck International, Hong Kong.",
@@ -70,6 +71,11 @@ export default function SeoSync() {
   const productSEO = getProductSEO();
 
   useEffect(() => {
+    const brand = brands.find(item => new URL(item.url).pathname === location.pathname.replace(/\/+$/, "") + "/");
+    if (brand) {
+      applySEO(brand);
+      return;
+    }
     const p = parseProductsPath(location.pathname);
     if (p) {
       if (p.kind === "productsIndex") {
@@ -88,7 +94,7 @@ export default function SeoSync() {
           const article = data?.articles?.find((item) => encodeURIComponent(item.url) === newsDetail[1] || item.url === newsDetail[1]);
           if (!active || !article) return;
           applySEO({
-            url: `${SITE_URL}/news/${encodeURIComponent(article.url)}`,
+            url: `${SITE_URL}/news/${encodeURIComponent(article.url)}/`,
             title: `${article.title} | Toastduck`,
             description: (article.description || article.title).slice(0, 160),
           });

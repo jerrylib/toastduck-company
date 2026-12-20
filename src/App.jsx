@@ -1,3 +1,5 @@
+import { BrandPage, CatalogLinks } from "./components/CatalogLinks";
+import { brands, brandLinks } from "./config/catalog-links";
 import React, { useEffect } from "react";
 import {
   BrowserRouter as Router,
@@ -38,7 +40,7 @@ function ProductsButton() {
       // onClick={() => {
       //   window.location.href = MAIN_SITE_HOME_URL;
       // }}
-      onClick={() => navigate("/products")}
+      onClick={() => navigate("/products/")}
       className="ui-to-top-products"
       aria-label="Go to Products"
       title="Products"
@@ -69,7 +71,7 @@ function PcPartsButton() {
   const navigate = useNavigate();
   return (
     <button
-      onClick={() => navigate("/pc-parts")}
+      onClick={() => navigate("/pc-parts/")}
       className="ui-to-top-pcparts"
       aria-label="Go to PC Parts"
       title="PC Parts"
@@ -182,7 +184,10 @@ function App() {
         <NavB />
         <HashRedirect />
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<><Home /><CatalogLinks links={brandLinks} label="Brands" /></>} />
+          {brands.map(({ slug }) => (
+            <Route key={slug} path={`/brands/${slug}/`} element={inner(<BrandPage slug={slug} />)} />
+          ))}
           <Route path="/news" element={inner(<NewsList />)} />
           <Route path="/news/:id" element={inner(<NewsDetail />)} />
           <Route path="/products" element={inner(<ProductList />)} />

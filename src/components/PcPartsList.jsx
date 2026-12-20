@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   PC_PARTS_CATALOG,
   PC_PARTS_DETAILS,
@@ -17,15 +17,6 @@ const PcPartsList = () => {
     const saved = sessionStorage.getItem(STORAGE_KEY);
     return brands.includes(saved) ? saved : brands[0];
   });
-  const navigate = useNavigate();
-
-  // 与 /products 一致：点击型号进入明细页，列出该型号下所有规格与报价
-  const handleClick = (model) => {
-    if (PC_PARTS_DETAILS[model]) {
-      navigate(`/pc-parts/${encodeURIComponent(model)}`);
-    }
-  };
-
   const handleTabClick = (brand) => {
     setActiveTab(brand);
     sessionStorage.setItem(STORAGE_KEY, brand);
@@ -92,9 +83,8 @@ const PcPartsList = () => {
                           ? "text-blue-600 cursor-pointer underline"
                           : "text-gray-800"
                       }`}
-                      onClick={() => handleClick(product.model)}
                     >
-                      {product.model}
+                      {variants ? <Link to={`/pc-parts/${encodeURIComponent(product.model)}/`}>{product.model}</Link> : product.model}
                       {variants ? (
                         <>
                           {" ("}

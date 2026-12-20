@@ -67,16 +67,16 @@ const FooterB = () => (
           <Link to="/#services">Services</Link>
           <Link to="/#about">About</Link>
           <Link to="/#team">Team</Link>
-          <Link to="/news">News</Link>
+          <Link to="/news/">News</Link>
         </div>
 
         <div className="fcol">
           <h4>Products</h4>
-          <Link to="/products">Circuit breakers</Link>
-          <Link to="/products">Distribution boards</Link>
-          <Link to="/products">Contactors &amp; drives</Link>
-          <Link to="/products">PLC &amp; HMI</Link>
-          <Link to="/pc-parts">PC parts</Link>
+          <Link to="/products/">Circuit breakers</Link>
+          <Link to="/products/">Distribution boards</Link>
+          <Link to="/products/">Contactors &amp; drives</Link>
+          <Link to="/products/">PLC &amp; HMI</Link>
+          <Link to="/pc-parts/">PC parts</Link>
         </div>
 
         <div className="fcol">

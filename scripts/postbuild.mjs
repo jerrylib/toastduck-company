@@ -4,7 +4,7 @@
 // dist/sitemap.xml with all product + news child routes.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import {
   SITE_URL,
   getProductSEO,
@@ -12,6 +12,8 @@ import {
   SALES_BRANDS,
   SALES_CATEGORIES,
 } from "../src/config/product-seo.js";
+import PRODUCTS from "../src/config/products.js";
+import { brands, brandLinks, seriesLinks, storeItemUrl } from "../src/config/catalog-links.js";
 import { PRODUCT_CATALOG } from "../src/config/product-catalog.js";
 import {
   PC_PARTS_INDEX_SEO,
@@ -21,62 +23,12 @@ import {
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const distDir = join(__dirname, "..", "dist");
-const configDir = join(__dirname, "..", "src", "config");
-
-// model (PRODUCT_CATALOG key) -> data file name. Mirrors src/config/products.js.
-// These files are plain arrays with `export default`, safe to import in Node.
-const MODEL_TO_FILE = {
-  // Chint
-  NM1: "nm1.js", NXM: "nxm.js", "NXB-63G": "nxb-63g.js", DZ15: "dz15.js",
-  DZ20: "dz20.js", NXMS: "nxms.js", "NXB-63": "nxb-63.js", "NB1-63": "nb1-63.js",
-  "NB1-63DC": "nb1-63dc.js", NB7: "nb7.js", "NXB-125": "nxb-125.js",
-  "NB1-63H": "nb1-63h.js", NXC: "nxc.js",
-  // DELIXI
-  DZ15LE: "DZ15LE.js", CDM1L: "CDM1L.js", CDM3LS: "CDM3LS.js", CM3L: "CM3L.js",
-  CDM1: "cdm1.js", CDM3S: "cdm3s.js", CDM3E: "cdm3e.js", JZ7: "jz7.js",
-  JZC1: "JZC1.js", JZC4s: "JZC4s.js",
-  // ABB
-  "Tmax XT": "tmax-xt.js", "Tmax DC": "tmax-dc.js", Tmax: "tmax.js",
-  Formula: "formula.js", "Formula M": "formula-m.js", SH200: "sh200.js",
-  S200: "s200.js", "S200M DC": "s200mdc.js", "S200M UC": "s200muc.js",
-  S800: "s800.js", ACS880: "acs880.js", ACS580: "acs580.js", ACS550: "acs550.js",
-  ACS530: "acs530.js", ACS510: "acs510.js", ACS180: "acs180.js", ACS380: "acs380.js",
-  // Schneider
-  EZD: "EZD.js", CVS: "CVS.js", LC1D: "LC1D.js", ATV12: "atv12.js",
-  ATV610: "atv610.js", ATV320: "atv320.js", ATV600: "atv600.js",
-  ATV340: "atv340.js", ATV900: "atv900.js", ATV630: "atv630.js",
-  ATV930: "atv930.js", ATV310A: "atv310a.js", ATV212: "atv212.js",
-  ATV310E: "atv310e.js",
-  // Siemens
-  "S7-200 SMART": "S7-200-SMART.js", "S7-300": "S7-300.js", "S7-400": "S7-400.js",
-  "S7-1200": "S7-1200.js", "S7-1200 G2": "S7-1200-G2.js", "S7-1500": "S7-1500.js",
-  "PLC-1500": "plc-1500.js", "3TS": "three-ts.js", "3RT20": "three-rt20.js",
-  "3RT6": "three-rt6.js", HMI: "HMI.js",
-  // Panasonic
-  "MINAS A6": "minis-a6.js", MGM: "mgm.js", MHM: "mhm.js",
-};
-
-// 动态加载单个型号数据文件，返回产品数组。失败时返回 []。
-async function loadProductItems(model) {
-  const file = MODEL_TO_FILE[model];
-  if (!file) return [];
-  try {
-    const mod = await import(
-      `${pathToFileURL(join(configDir, file)).href}?t=${Date.now()}`
-    );
-    return Array.isArray(mod.default) ? mod.default : [];
-  } catch (err) {
-    console.warn(`  [warn] 无法加载产品数据 ${file}: ${err.message}`);
-    return [];
-  }
-}
-
-// 静态正文中每页渲染的产品行数上限（避免生成过大的 HTML，同时让 Google
-// 能看到足够真实的产品数据。完整列表仍由前端 React 在客户端渲染。）
 const STATIC_ROWS = 30;
 
-function today() {
-  return new Date().toISOString().slice(0, 10);
+function renderLinks(links) {
+  return `<ul>${links.map(({ url, label }) =>
+    `<li><a href="${escapeHtml(url)}">${escapeHtml(label)}</a></li>`
+  ).join("")}</ul>`;
 }
 
 function escapeHtml(s) {
@@ -170,9 +122,9 @@ function renderStaticProductBody({ brand, model, type, items }) {
         .map((s) => escapeHtml(s.trim()))
         .filter(Boolean)
         .join("<br>");
-      return `<tr><td>${escapeHtml(it.orderId)}</td><td>${escapeHtml(
+      return `<tr><td><a href="${escapeHtml(storeItemUrl(model, it))}">${escapeHtml(it.orderId)}</a></td><td>${escapeHtml(
         it.model,
-      )}</td><td>${spec}</td><td>${escapeHtml(it.price)}</td></tr>`;
+      )}</td><td>${spec || "Request specifications"}</td><td>${escapeHtml(it.showPrice || it.price || "Request a quote")}</td></tr>`;
     })
     .join("\n");
 
@@ -204,6 +156,7 @@ ${tableRows}
     <p>Browse genuine ${escapeHtml(brand)} ${escapeHtml(
       model,
     )} ${escapeHtml(typeLong)} with reference prices and specifications. Toastduck International is a Hong Kong-based supplier of industrial electrical components, serving global clients since 2023.</p>
+    <nav aria-label="Related series and store models">${renderLinks(seriesLinks(model))}</nav>
 ${specsHtml}
 ${tableHtml}
     <h2>Order ${escapeHtml(model)} from Toastduck</h2>
@@ -214,7 +167,10 @@ ${tableHtml}
 }
 
 function renderStaticProductsIndexBody() {
-  const brandList = SALES_BRANDS.map((brand) => `<li>${escapeHtml(brand)}</li>`).join("\n");
+  const brandList = SALES_BRANDS.map((brand) => {
+    const entry = brands.find(item => brand.toLowerCase().startsWith(item.slug));
+    return entry ? `<li><a href="${entry.url}">${escapeHtml(brand)}</a></li>` : `<li>${escapeHtml(brand)}</li>`;
+  }).join("\n");
   const categorySections = SALES_CATEGORIES.map((category) => {
     const models = category.types
       ? Object.entries(PRODUCT_CATALOG).flatMap(([brand, products]) =>
@@ -227,7 +183,7 @@ function renderStaticProductsIndexBody() {
       ? `<ul>\n${models
           .map(
             ({ brand, model }) =>
-              `      <li><a href="${SITE_URL}/products/${encodeURIComponent(model)}">${escapeHtml(brand)} ${escapeHtml(model)}</a></li>`,
+              `      <li><a href="${SITE_URL}/products/${encodeURIComponent(model)}/">${escapeHtml(brand)} ${escapeHtml(model)}</a></li>`,
           )
           .join("\n")}\n    </ul>`
       : `<p>Contact us with your required brand and model for availability, specifications and a quotation.</p>`;
@@ -282,7 +238,7 @@ function renderStaticNewsBody(article) {
       (article.publishedAt || "").slice(0, 10),
     )}</time></p>
     ${article.content || ""}
-    <p><a href="${SITE_URL}/news">Back to all news</a></p>
+    <p><a href="${SITE_URL}/news/">Back to all news</a></p>
   </div>`;
 }
 
@@ -321,7 +277,7 @@ ${rows}
       </tbody>
     </table>
     <p>Prices are for reference only. For an actual quote, email <a href="mailto:info@toastduck.com">info@toastduck.com</a> or use the website contact form.</p>
-    <p><a href="${SITE_URL}/pc-parts">Back to all PC parts</a></p>
+    <p><a href="${SITE_URL}/pc-parts/">Back to all PC parts</a></p>
   </div>`;
 }
 
@@ -356,9 +312,9 @@ function writeHtml(relativePath, html) {
 function buildSitemap(productRoutes, newsRoutes, pcPartsRoutes = []) {
   const urls = [];
   urls.push({ loc: `${SITE_URL}/`, priority: "0.8", changefreq: "weekly" });
-  urls.push({ loc: `${SITE_URL}/news`, priority: "0.6", changefreq: "daily" });
-  urls.push({ loc: `${SITE_URL}/products`, priority: "0.7", changefreq: "weekly" });
-  urls.push({ loc: `${SITE_URL}/pc-parts`, priority: "0.7", changefreq: "weekly" });
+  urls.push({ loc: `${SITE_URL}/news/`, priority: "0.6", changefreq: "daily" });
+  urls.push({ loc: `${SITE_URL}/products/`, priority: "0.7", changefreq: "weekly" });
+  urls.push({ loc: `${SITE_URL}/pc-parts/`, priority: "0.7", changefreq: "weekly" });
   for (const r of productRoutes) {
     urls.push({ loc: r.url, priority: "0.8", changefreq: "weekly" });
   }
@@ -368,12 +324,11 @@ function buildSitemap(productRoutes, newsRoutes, pcPartsRoutes = []) {
   for (const r of newsRoutes || []) {
     urls.push({ loc: r.url, priority: "0.5", changefreq: "weekly" });
   }
-  const lastmod = today();
+  for (const brand of brands) urls.push({ loc: brand.url, priority: "0.7", changefreq: "weekly" });
   const body = urls
     .map(
       (u) => `  <url>
     <loc>${u.loc}</loc>
-    <lastmod>${lastmod}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`,
@@ -399,12 +354,34 @@ async function main() {
     newsRoutes = (newsData.articles || [])
       .map((a) => a.url)
       .filter(Boolean)
-      .map((id) => ({ url: `${SITE_URL}/news/${encodeURIComponent(id)}` }));
+      .map((id) => ({ url: `${SITE_URL}/news/${encodeURIComponent(id)}/` }));
   } catch (err) {
     console.warn(`  Skipping news sitemap entries (${newsDataPath}): ${err.message}`);
   }
 
   console.log(`Prerendering ${productRoutes.length} product routes...`);
+
+  const homeLinks = [
+    { url: PRODUCTS_INDEX_SEO.url, label: "Electrical products" },
+    { url: PC_PARTS_INDEX_SEO.url, label: "PC parts" },
+    { url: `${SITE_URL}/news/`, label: "News" },
+    { url: "https://www.toastduck.com/cn/store", label: "Shop by model" },
+  ];
+  writeHtml("index.html", injectBody(template, `<div id="root">
+    <h1>Industrial Electrical Components Supplier</h1>
+    <p>Toastduck International supplies circuit breakers, contactors, drives and PLCs from Hong Kong. Compare product series, specifications and reference prices.</p>
+    ${renderLinks(homeLinks)}
+    <h2>Browse by brand</h2>${renderLinks(brandLinks)}
+    <p>For a quotation, email the model number, quantity and destination to <a href="mailto:info@toastduck.com">info@toastduck.com</a>.</p>
+  </div>`));
+
+  for (const brand of brands) {
+    writeHtml(`brands/${brand.slug}/index.html`, injectBody(renderPage(template, brand),
+      `<div id="root"><a href="/products/">All products</a>
+      <h1>${escapeHtml(brand.name)} product series</h1>
+      <p>${escapeHtml(brand.description)}</p><p>${escapeHtml(brand.types)}</p>
+      ${renderLinks(brand.links)}</div>`));
+  }
 
   // /products index page
   const productsIndexHtml = injectBody(
@@ -414,7 +391,9 @@ async function main() {
   writeHtml("products/index.html", productsIndexHtml);
 
   // /pc-parts index page
-  const pcPartsIndexHtml = renderPage(template, PC_PARTS_INDEX_SEO);
+  const pcPartsIndexHtml = injectBody(renderPage(template, PC_PARTS_INDEX_SEO),
+    `<div id="root"><h1>PC parts catalog</h1><p>${escapeHtml(PC_PARTS_INDEX_SEO.description)}</p>
+    ${renderLinks(Object.entries(PC_PARTS_DETAIL_SEO).map(([label, { url }]) => ({ label, url })))}</div>`);
   writeHtml("pc-parts/index.html", pcPartsIndexHtml);
 
   // /pc-parts/:model pages（静态正文，列出该型号下所有规格与参考价）
@@ -428,8 +407,9 @@ async function main() {
 
   // /products/:type pages (static body + Product schema)
   for (const route of productRoutes) {
-    const items = await loadProductItems(route.model);
-    const firstPrice = items.find((it) => it.price)?.price || "";
+    const items = PRODUCTS[route.model];
+    if (!items?.length) throw new Error(`Missing data for ${route.model}`);
+    const firstPrice = items[0].showPrice || items[0].price;
     // 首张产品图（item.url），供 Product schema 的 image 使用
     const firstImage = items.find((it) => it.url)?.url || "";
     let html = renderPage(template, {
@@ -446,7 +426,7 @@ async function main() {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Products", item: `${SITE_URL}/products` },
+        { "@type": "ListItem", position: 1, name: "Products", item: `${SITE_URL}/products/` },
         { "@type": "ListItem", position: 2, name: `${route.brand} ${route.model}`, item: route.url },
       ],
     }).replace(/</g, "\\u003c")}</script>`);
@@ -460,7 +440,7 @@ async function main() {
   // /news index page
   const newsIndexHtml = (() => {
     let html = renderPage(template, {
-      url: `${SITE_URL}/news`,
+      url: `${SITE_URL}/news/`,
       title: "News & Updates | Toastduck International",
       description:
         "Latest news, product updates and company announcements from Toastduck International, Hong Kong.",
@@ -470,7 +450,7 @@ async function main() {
         (a) =>
           `<li><a href="${SITE_URL}/news/${encodeURIComponent(
             a.url,
-          )}">${escapeHtml(a.title)}</a></li>`,
+          )}/">${escapeHtml(a.title)}</a></li>`,
       )
       .join("\n");
     const body = `<div id="root"><h1>News &amp; Updates</h1><ul>\n${list}\n</ul></div>`;
@@ -482,7 +462,7 @@ async function main() {
   for (const a of newsData.articles || []) {
     if (!a.url) continue;
     let html = renderPage(template, {
-      url: `${SITE_URL}/news/${encodeURIComponent(a.url)}`,
+      url: `${SITE_URL}/news/${encodeURIComponent(a.url)}/`,
       title: `${a.title} | Toastduck`,
       description: (a.description || a.title || "").slice(0, 160),
     });
@@ -494,7 +474,7 @@ async function main() {
   const sitemap = buildSitemap(productRoutes, newsRoutes, pcPartsRoutes);
   writeFileSync(join(distDir, "sitemap.xml"), sitemap, "utf-8");
   console.log(
-    `  wrote sitemap.xml (${productRoutes.length + pcPartsRoutes.length + 4 + newsRoutes.length} URLs)`,
+    `  wrote sitemap.xml (${productRoutes.length + pcPartsRoutes.length + brands.length + 4 + newsRoutes.length} URLs)`,
   );
 
   console.log("Post-build SEO prerender complete.");

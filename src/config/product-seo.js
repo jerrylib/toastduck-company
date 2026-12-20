@@ -74,7 +74,7 @@ export function getProductSEO() {
       if (!type) continue;
       const labels = TYPE_LABELS[type] || { short: type, long: type };
       const searchTerms = TYPE_SEARCH_TERMS[type] || [labels.short, labels.long];
-      const url = `${SITE_URL}/products/${encodeURIComponent(model)}`;
+      const url = `${SITE_URL}/products/${encodeURIComponent(model)}/`;
       map[model] = {
         model,
         brand,
@@ -90,7 +90,7 @@ export function getProductSEO() {
 }
 
 export const PRODUCTS_INDEX_SEO = {
-  url: `${SITE_URL}/products`,
+  url: `${SITE_URL}/products/`,
   title: "Industrial Electrical Products & Automation | Toastduck",
   description:
     "Source PLCs, HMIs, VFDs, breakers, soft starters, isolators, changeover switches, contactors, relays and limit switches from leading brands. Request a quote.",

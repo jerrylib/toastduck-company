@@ -23,7 +23,7 @@ const CatalogueB = () => (
 
       <div className="prod-grid">
         {products.map((item) => (
-          <Link className="prod" to="/products" key={item.brand + item.model}>
+          <Link className="prod" to="/products/" key={item.brand + item.model}>
             <div className="prod-ph">
               <img src={item.img} alt={item.alt} width="360" height="480" />
             </div>

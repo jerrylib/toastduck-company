@@ -129,7 +129,7 @@ const PcPartsDetail = () => {
   }, [searched, currentPage]);
 
   // 分页链接：保留关键词，第 1 页不带 ?page=
-  const basePath = `/pc-parts/${encodeURIComponent(key || model || "")}`;
+  const basePath = `/pc-parts/${encodeURIComponent(key || model || "")}/`;
   const getPageUrl = (page) => {
     const p = Math.max(1, page);
     const kw = keyword.trim();
@@ -160,7 +160,7 @@ const PcPartsDetail = () => {
         <div className="container mx-auto px-4 text-center">
           <p className="text-gray-500 mb-4">No data available.</p>
           <Link
-            to="/pc-parts"
+            to="/pc-parts/"
             className="text-sm font-medium text-sky-700 hover:text-sky-900 hover:underline"
           >
             Back to PC Parts
@@ -186,7 +186,7 @@ const PcPartsDetail = () => {
         {/* Header：Back 按钮靠左，搜索框居中，同一行（与 Tmax 相同） */}
         <div className="relative mb-4 flex items-center justify-center">
           <Link
-            to="/pc-parts"
+            to="/pc-parts/"
             className="absolute left-0 flex items-center text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors"
           >
             <svg

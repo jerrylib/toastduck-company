@@ -887,7 +887,7 @@ const SITE_URL = "https://company.toastduck.com";
 export const PC_PARTS_DETAIL_SEO = Object.entries(PC_PARTS_DETAILS).reduce(
   (map, [model, detail]) => {
     map[model] = {
-      url: `${SITE_URL}/pc-parts/${encodeURIComponent(model)}`,
+      url: `${SITE_URL}/pc-parts/${encodeURIComponent(model)}/`,
       title: `${detail.title} Price List | ${detail.subtitle} | Toastduck`,
       description: `Reference prices for ${detail.subtitle.toLowerCase()} (${detail.condition}) supplied by Toastduck International. ${detail.items.length} variants listed; contact us for bulk quotes.`,
     };
@@ -897,7 +897,7 @@ export const PC_PARTS_DETAIL_SEO = Object.entries(PC_PARTS_DETAILS).reduce(
 );
 
 export const PC_PARTS_INDEX_SEO = {
-  url: `${SITE_URL}/pc-parts`,
+  url: `${SITE_URL}/pc-parts/`,
   title: "PC Parts Catalog | CPU, RAM, SSD, GPU, PSU | Toastduck",
   description:
     "Browse PC parts supplied by Toastduck International, new and used: Intel Core 6th-14th Gen and AMD Ryzen 1000-9000 CPUs, DDR3/DDR4/DDR5 memory, SATA and NVMe SSDs, hard drives, NVIDIA and AMD graphics cards, power supplies, coolers, cases and server hardware, with reference prices in CNY.",
