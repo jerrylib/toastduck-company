@@ -40,7 +40,7 @@ const NewsList = () => {
   }, []);
 
   const handleArticleClick = (article) => {
-    navigate(`/news/${encodeURIComponent(article.url)}`, { state: { article } });
+    navigate(`/news/${encodeURIComponent(article.url)}/`, { state: { article } });
   };
 
   const head = (

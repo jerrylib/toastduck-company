@@ -1,9 +1,10 @@
+import { BrandPage, CatalogLinks } from "./components/CatalogLinks";
+import { brands, brandLinks } from "./config/catalog-links";
 import React, { useEffect } from "react";
 import {
   BrowserRouter as Router,
   Routes,
   Route,
-  Navigate,
   useLocation,
   useNavigate,
 } from "react-router-dom";
@@ -39,7 +40,7 @@ function ProductsButton() {
       // onClick={() => {
       //   window.location.href = MAIN_SITE_HOME_URL;
       // }}
-      onClick={() => navigate("/products")}
+      onClick={() => navigate("/products/")}
       className="ui-to-top-products"
       aria-label="Go to Products"
       title="Products"
@@ -70,7 +71,7 @@ function PcPartsButton() {
   const navigate = useNavigate();
   return (
     <button
-      onClick={() => navigate("/pc-parts")}
+      onClick={() => navigate("/pc-parts/")}
       className="ui-to-top-pcparts"
       aria-label="Go to PC Parts"
       title="PC Parts"
@@ -183,7 +184,10 @@ function App() {
         <NavB />
         <HashRedirect />
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<><Home /><CatalogLinks links={brandLinks} label="Brands" /></>} />
+          {brands.map(({ slug }) => (
+            <Route key={slug} path={`/brands/${slug}/`} element={inner(<BrandPage slug={slug} />)} />
+          ))}
           <Route path="/news" element={inner(<NewsList />)} />
           <Route path="/news/:id" element={inner(<NewsDetail />)} />
           <Route path="/products" element={inner(<ProductList />)} />
@@ -191,7 +195,7 @@ function App() {
           <Route path="/pc-parts" element={inner(<PcPartsList />)} />
           <Route path="/pc-parts/:model" element={inner(<PcPartsDetail />)} />
           {/* 未知路径不再白屏，回首页 */}
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={inner(<main><h1>Page not found</h1><a href="/">Return home</a></main>)} />
         </Routes>
         <FooterB />
       </div>

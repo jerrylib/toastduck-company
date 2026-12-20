@@ -57,7 +57,7 @@ const NewsroomB = () => {
         <div className="news-wrap">
           <Link
             className="nf"
-            to={`/news/${featured.url}`}
+            to={`/news/${featured.url}/`}
             state={{ article: featured }}
           >
             <div className="nf-cover">
@@ -78,7 +78,7 @@ const NewsroomB = () => {
               <Link
                 className="art"
                 key={item.url}
-                to={`/news/${item.url}`}
+                to={`/news/${item.url}/`}
                 state={{ article: item }}
               >
                 <div className="art-th">
@@ -92,7 +92,7 @@ const NewsroomB = () => {
                 </div>
               </Link>
             ))}
-            <Link className="btn btn-ghost news-foot" to="/news">
+            <Link className="btn btn-ghost news-foot" to="/news/">
               All articles
             </Link>
           </div>

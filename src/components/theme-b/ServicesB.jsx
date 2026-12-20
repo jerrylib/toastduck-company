@@ -46,7 +46,7 @@ const ServicesB = () => (
               <span className="num">{item.no}</span>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
-              <Link className="link" to="/products">
+              <Link className="link" to="/products/">
                 Explore →
               </Link>
             </div>

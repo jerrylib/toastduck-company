@@ -1,3 +1,5 @@
+import { CatalogLinks } from "./CatalogLinks";
+import { seriesLinks, storeItemUrl } from "../config/catalog-links";
 import { useMemo, useEffect, useState } from "react";
 import { useParams, Link, useSearchParams } from "react-router-dom";
 import PRODUCTS from "../config/products";
@@ -133,7 +135,7 @@ const Tmax = () => {
     if (kw) params.set("keyword", kw);
     if (p > 1) params.set("page", String(p));
     const qs = params.toString();
-    return qs ? `/products/${type}?${qs}` : `/products/${type}`;
+    return qs ? `/products/${encodeURIComponent(type)}/?${qs}` : `/products/${encodeURIComponent(type)}/`;
   };
 
   // 计算可选页码：前 3 页，后 8 页
@@ -155,6 +157,7 @@ const Tmax = () => {
         <header className="tbx-head">
           <span className="eyebrow">Catalogue</span>
           <h1>{decodeURIComponent(type || "Products")}</h1>
+          <CatalogLinks label="Related series and store models" links={seriesLinks(type)} />
           <p>
             Browse {filtered.length} {type} product models, specifications and indicative CNY prices. Compare
             model or order codes, check available options and request a supplier quote;
@@ -168,7 +171,7 @@ const Tmax = () => {
         {/* Header：Back 按钮靠左，搜索框居中，同一行 */}
         <div className="relative mb-4 flex items-center justify-center">
           <Link
-            to="/products"
+            to="/products/"
             className="absolute left-0 flex items-center text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors"
           >
             <svg
@@ -268,9 +271,7 @@ const Tmax = () => {
                     <td className="px-3 py-1.5 text-xs md:text-sm font-mono whitespace-nowrap">
                       <a
                         target="__blank"
-                        href={`https://www.toastduck.com/cn/products/${encodeURIComponent(
-                          item.orderId.toLowerCase()
-                        )}`}
+                        href={storeItemUrl(type, item)}
                         className="text-sky-700 hover:text-sky-900 hover:underline"
                         title={item.orderId.toLowerCase()}
                       >
@@ -281,7 +282,7 @@ const Tmax = () => {
                       {item.model}
                     </td>
                     <td className="px-3 py-1.5 text-xs md:text-sm text-gray-600 font-mono">
-                      {item.remark?.split("|").map((line, idx) => (
+                      {(item.remark || "Request specifications").split("|").map((line, idx) => (
                         <div key={idx} className="whitespace-nowrap">
                           {line.trim()}
                         </div>

@@ -28,7 +28,7 @@ const News = () => {
   }, []);
 
   const handleArticleClick = (article) => {
-    navigate(`/news/${encodeURIComponent(article.url)}`, { state: { article } });
+    navigate(`/news/${encodeURIComponent(article.url)}/`, { state: { article } });
   };
 
   if (loading) {
@@ -118,7 +118,7 @@ const News = () => {
         <div className="row mt-8">
           <div className="col-12 text-center">
             <Link
-              to="/news"
+              to="/news/"
               className="inline-block px-6 py-3 bg-sky-500 text-white rounded hover:bg-sky-600 transition-colors"
             >
               View More

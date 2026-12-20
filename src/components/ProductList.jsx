@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import PRODUCTS from "../config/products";
 import { PRODUCT_CATALOG } from "../config/product-catalog";
 import ProductPageNotice from "./ProductPageNotice";
@@ -21,15 +21,6 @@ const ProductList = () => {
     const saved = sessionStorage.getItem(STORAGE_KEY);
     return brands.includes(saved) ? saved : "Chint";
   });
-  const navigate = useNavigate();
-
-  const handleClick = (model) => {
-    if (model) {
-      // 必须在当前路由后面追加型号，相对路径会被 React Router 解析成 /型号
-      navigate(`/products/${encodeURIComponent(model)}`);
-    }
-  };
-
   const handleTabClick = (brand) => {
     setActiveTab(brand);
     sessionStorage.setItem(STORAGE_KEY, brand);
@@ -121,9 +112,8 @@ const ProductList = () => {
                         ? "text-blue-600 cursor-pointer font-medium"
                         : "text-gray-800"
                     }
-                    onClick={() => handleClick(product.model)}
                   >
-                    {product.model} (
+                    <Link to={`/products/${encodeURIComponent(product.model)}/`}>{product.model}</Link> (
                     <span className="text-red-400 text-sm">
                       {PRODUCTS[product.model]?.length || 0}
                     </span>
