@@ -15,6 +15,7 @@ const series = Object.fromEntries(Object.entries(products).map(([name, rows]) =>
 }));
 
 export default defineConfig({
+  server: { port: 5183 },
   define: {
     "import.meta.env.SERIES": JSON.stringify(series),
     "import.meta.env.FEATURED": JSON.stringify(featured),

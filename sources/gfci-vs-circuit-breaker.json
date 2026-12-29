@@ -1,0 +1,22 @@
+{
+  "slug": "gfci-vs-circuit-breaker",
+  "collectedAt": "2026-12-29",
+  "official": [
+    {
+      "label": "OSHA — Ground-Fault Circuit Interrupters",
+      "url": "https://www.osha.gov/etools/construction/electrical-incidents/ground-fault-circuit-interrupters",
+      "kind": "doc",
+      "accessed": "2026-12-29",
+      "note": "Current imbalance, approximate trip threshold and line contact limitations."
+    },
+    {
+      "label": "U.S. Consumer Product Safety Commission — GFCI Fact Sheet",
+      "url": "https://www.cpsc.gov/s3fs-public/099_0.pdf",
+      "kind": "doc",
+      "accessed": "2026-12-29",
+      "note": "Branch circuit coverage, overload protection, downstream outlets and installation."
+    }
+  ],
+  "youtube": [], "x": [], "reddit": [], "other": [],
+  "gaps": ["No third-party video or social commentary included."]
+}

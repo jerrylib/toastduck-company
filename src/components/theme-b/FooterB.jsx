@@ -1,3 +1,4 @@
+import Arrow from './Arrow';
 import { Link } from 'react-router-dom';
 import { socialLinks } from '../../config/social';
 
@@ -36,15 +37,14 @@ const FooterB = () => (
         <div className="fbrand">
           <Link className="fbrand-top" to="/">
             <span className="logo-mark">
-              <img src="/images/brand-duck.png" alt="Toastduck" width="44" height="44" />
+              <img src="/images/brand-duck.png" alt="" width="44" height="44" />
             </span>
             <span className="fbrand-txt">
               Toastduck<em>International Business Co., Limited</em>
             </span>
           </Link>
           <p>
-            A Hong Kong international business specialised in electronic components, hardware,
-            apparel and sports equipment — exporting to clients worldwide.
+            A Hong Kong trading company specialising in industrial electrical components for overseas buyers.
           </p>
           <div className="foot-social">
             {socialLinks.map((social) => (
@@ -72,10 +72,10 @@ const FooterB = () => (
 
         <div className="fcol">
           <h4>Products</h4>
-          <Link to="/products/">Circuit breakers</Link>
-          <Link to="/products/">Distribution boards</Link>
-          <Link to="/products/">Contactors &amp; drives</Link>
-          <Link to="/products/">PLC &amp; HMI</Link>
+          <Link to="/products/">Electrical products</Link>
+          <Link to="/brands/abb/">ABB</Link>
+          <Link to="/brands/schneider/">Schneider Electric</Link>
+          <a href="https://www.toastduck.com">Online store <Arrow direction="external" /></a>
           <Link to="/pc-parts/">PC parts</Link>
         </div>
 
@@ -92,7 +92,7 @@ const FooterB = () => (
 
       <div className="foot-bottom">
         <span>© {new Date().getFullYear()} Toastduck International Business Co., Limited</span>
-        <span>Privacy · Terms · Cookies</span>
+        <Link to="/#home">Back to home <Arrow direction="up" /></Link>
       </div>
     </div>
   </footer>

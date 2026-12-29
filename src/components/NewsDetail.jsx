@@ -51,6 +51,7 @@ const NewsDetail = () => {
             {article.urlToImage && (
               <img
                 src={article.urlToImage}
+                srcSet={article.smallImage ? `${article.smallImage} 800w, ${article.urlToImage} 1600w` : undefined}
                 alt={article.title}
                 className="w-full h-auto max-h-[400px] object-cover rounded-lg mb-6"
               />

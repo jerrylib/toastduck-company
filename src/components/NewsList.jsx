@@ -46,10 +46,9 @@ const NewsList = () => {
   const head = (
     <header className="tbx-head">
       <span className="eyebrow">Newsroom</span>
-      <h1>News &amp; product notes</h1>
+      <h1>News &amp; insights</h1>
       <p>
-        Product launches, price changes and short buying guides from our Kwun Tong
-        desk — the things that actually change your order.
+        Company updates and practical guides to industrial electrical components.
       </p>
     </header>
   );

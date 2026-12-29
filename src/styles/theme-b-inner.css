@@ -35,8 +35,8 @@
 .tb-inner h4,
 .tb-inner h5,
 .tb-inner h6 {
-  font-family: var(--site-font);
-  font-weight: 600;
+  font-family: var(--heading);
+  font-weight: 700;
   color: var(--ink);
   text-transform: none;
   letter-spacing: -0.01em;
@@ -67,12 +67,12 @@
 .tb-inner [class~="bg-sky-700"],
 .tb-inner [class~="bg-sky-600"],
 .tb-inner [class~="bg-sky-500"] {
-  background: var(--ink) !important;
+  background: var(--accent) !important;
   color: #fff !important;
 }
 
 .tb-inner [class~="bg-sky-50"] {
-  background: #FDF3E4 !important;
+  background: var(--bg) !important;
 }
 
 .tb-inner [class~="border-sky-200"],
@@ -82,7 +82,7 @@
 
 .tb-inner [class~="hover:bg-sky-50"]:hover,
 .tb-inner [class~="hover:bg-gray-200"]:hover {
-  background: #F6E7D0 !important;
+  background: var(--line) !important;
   color: var(--ink) !important;
 }
 
@@ -111,7 +111,7 @@
 
 .tb-inner [class~="text-red-400"],
 .tb-inner [class~="text-red-500"] {
-  color: var(--accent2) !important;
+  color: var(--accent) !important;
 }
 
 .tb-inner [class~="bg-gray-50"],
@@ -142,7 +142,7 @@
 }
 
 .tb-inner thead th {
-  background: #F7EBD9 !important;
+  background: #f3eeeb !important;
   color: var(--ink) !important;
   font-family: var(--site-font);
   font-size: 11.5px;
@@ -156,7 +156,7 @@
 
 .tb-inner tbody td {
   padding: 14px 20px;
-  border-bottom: 1px solid #F3E8DA;
+  border-bottom: 1px solid var(--line);
   font-size: 14.5px;
   color: var(--ink);
 }
@@ -166,7 +166,7 @@
 }
 
 .tb-inner tbody tr:hover {
-  background: #FBF1E2 !important;
+  background: var(--bg) !important;
 }
 
 /* ---------- 品牌切换按钮 → pill ---------- */
@@ -411,4 +411,57 @@
   font-size: 11.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.tb-inner tbody td:first-child { font-family: "IBM Plex Mono", monospace; overflow-wrap: anywhere; }
+.tb-inner .catalog-info { margin: 24px 0; border-block: 1px solid var(--line); }
+.tb-inner .catalog-info summary { padding: 14px 0; cursor: pointer; color: var(--accent); }
+.tb-inner .missing { padding-block: 16vh; text-align: center; }
+.tb-inner .missing h1 { margin: 20px auto; }
+.tb-inner .series-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 0 32px; }
+.tb-inner .series-index a { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-top: 1px solid var(--line); }
+.tb-inner .series-index a:hover { text-decoration: underline; }
+.tb-inner .series-index a::after { content: "→"; padding-left: 12px; }
+
+/* Keep the full product visible below the close control, even in landscape. */
+/* Keep the catalogue width stable when the modal locks background scrolling. */
+html:has(.product-preview) { scrollbar-gutter: stable; }
+html:has(.product-preview[open]) { overflow: hidden; }
+.tb-inner .product-preview {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: calc(60px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+           max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  border: 0;
+  background: transparent;
+}
+.tb-inner .product-preview[open] { display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.tb-inner .product-preview::backdrop { background: rgb(0 0 0 / 78%); }
+.tb-inner .product-preview img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.tb-inner .product-preview button {
+  position: absolute;
+  top: calc(8px + env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 1;
 }

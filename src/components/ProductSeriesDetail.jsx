@@ -1,6 +1,6 @@
 import { CatalogLinks } from "./CatalogLinks";
 import { seriesLinks, storeItemUrl } from "../config/catalog-links";
-import { useMemo, useEffect, useState } from "react";
+import { useMemo, useEffect, useRef, useState } from "react";
 import { useParams, Link, useSearchParams } from "react-router-dom";
 import { PAGE_SIZE, skuLinks } from "../config/series.js";
 import ProductPageNotice from "./ProductPageNotice";
@@ -63,7 +63,8 @@ const Series = () => {
   const { type } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   // 当前放大预览的图片地址；null 表示关闭预览
-  const [previewUrl, setPreviewUrl] = useState(null);
+  const preview = useRef(null);
+  const [previewItem, setPreviewItem] = useState(null);
   // 搜索关键词（模糊匹配 orderId / model / specification）
   // 初始值优先取自 URL 的 keyword 参数，如 /products/NM1?keyword=xxx
   const [keyword, setKeyword] = useState(
@@ -71,8 +72,10 @@ const Series = () => {
   );
 
   // 打开 / 关闭图片放大预览
-  const openPreview = (url) => setPreviewUrl(url);
-  const closePreview = () => setPreviewUrl(null);
+  const openPreview = (item) => {
+    setPreviewItem(item);
+    preview.current.showModal();
+  };
 
   const links = skuLinks(import.meta.env.FEATURED, type);
   const entry = Object.hasOwn(series, type) ? series[type] : null;
@@ -291,14 +294,14 @@ const Series = () => {
                     <td className="px-3 py-1.5">
                       <button
                         type="button"
-                        onClick={() => openPreview(item.url)}
-                        className="block cursor-zoom-in focus:outline-none"
+                        onClick={() => openPreview(item)}
+                        className="block cursor-zoom-in"
                         title="Click to enlarge"
                       >
                         <img
                           className="w-16 h-16 object-contain rounded border border-gray-200 bg-white"
                           src={item.url}
-                          alt="thumbnail"
+                          alt={`Enlarge ${item.model}`}
                         />
                       </button>
                     </td>
@@ -444,29 +447,20 @@ const Series = () => {
       </div>
 
       {/* 图片放大预览 Lightbox */}
-      {previewUrl && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
-          onClick={closePreview}
-          role="dialog"
-          aria-modal="true"
-        >
-          <button
-            type="button"
-            onClick={closePreview}
-            className="absolute top-4 right-4 flex items-center justify-center w-10 h-10 rounded-full bg-white/20 text-white text-2xl leading-none hover:bg-white/40 transition-colors"
-            aria-label="Close"
-          >
-            &times;
-          </button>
-          <img
-            src={previewUrl}
-            alt="preview"
-            className="max-h-[90vh] max-w-[90vw] object-contain rounded-lg shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>
-      )}
+      <dialog
+        ref={preview}
+        className="product-preview"
+        aria-label="Product image"
+        onClose={() => setPreviewItem(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <button type="button" aria-label="Close" onClick={() => preview.current.close()}>
+          &times;
+        </button>
+        {previewItem && <img src={previewItem.url} alt={previewItem.model} />}
+      </dialog>
     </section>
   );
 };

@@ -17,11 +17,13 @@ export function BrandPage({ slug }) {
     <main className="container py-12">
       <header className="tbx-head">
         <a href="/products/">All products</a>
-        <h1>{brand.name} product series</h1>
+        <h1>{brand.name === "Schneider" ? "Schneider Electric" : brand.name} product series</h1>
         <p>{brand.description}</p>
         <p>{brand.types}</p>
       </header>
-      <CatalogLinks label="Browse series" links={brand.links} />
+      <nav className="series-index" aria-label="Browse series">
+        {brand.links.map(({ label, url }) => <a key={url} href={url}>{label}</a>)}
+      </nav>
     </main>
   );
 }
