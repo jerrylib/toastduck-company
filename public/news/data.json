@@ -1,7 +1,22 @@
 {
     "status": "ok",
-    "totalResults": 4,
+    "totalResults": 5,
     "articles": [
+        {
+            "source": {
+                "id": null,
+                "name": "Knowledge Base"
+            },
+            "author": "Technical Content Team",
+            "title": "GFCI Outlet vs. Circuit Breaker: What Does Each Protect?",
+            "description": "Why can a GFCI outlet trip while the breaker stays on? Learn how ground faults differ from overloads and which outlets a GFCI can protect.",
+            "url": "5",
+            "urlToImage": "https://images.toastduck.com/news-5.webp",
+            "smallImage": "https://images.toastduck.com/news-5-800.webp",
+            "ogImage": "https://images.toastduck.com/news-5-og.webp",
+            "publishedAt": "2026-12-29T07:58:32.728Z",
+            "content": "<p>The bathroom outlet has gone dead, but the breaker in the panel is still on. How can both be true? A standard breaker responds to too much current. A ground-fault circuit interrupter (GFCI) responds to a difference between the current going out and the current coming back.</p><h2>Two reasons to cut the power</h2><p>Imagine a hair dryer and a space heater running on the same circuit. Together they could draw more current than the circuit can carry safely. Even if all the current returns along its intended path, the breaker can trip on overload.</p><p>Now imagine that some current from a damaged appliance takes a path through a person to ground. The total load could still be well within the breaker's rating. A GFCI compares the outgoing and returning currents and can disconnect power when the difference reaches about <strong>5 milliamps</strong>, according to OSHA.</p><p>That distinction also explains a limit of GFCI protection. Someone touching both a hot wire and a neutral wire can receive a shock while the currents remain balanced.</p><h2>Which outlets does a GFCI protect?</h2><p>In a U.S. home, the answer depends on where the GFCI sits in the circuit.</p><ul><li><strong>GFCI outlet.</strong> It protects devices plugged into it. It can also protect other outlets wired to its load terminals. Those outlets are called downstream outlets.</li><li><strong>GFCI circuit breaker.</strong> Installed in the panel, it combines overload and ground-fault protection for the entire branch circuit, including its wiring, outlets and lights.</li></ul><h2>Can an outlet without buttons have GFCI protection?</h2><p>Yes. A plain-looking outlet could be downstream of a GFCI outlet or supplied by a GFCI breaker. That also explains why several outlets might lose power when a single GFCI trips. If you are unsure which outlets share protection, ask a qualified electrician to verify the circuit.</p><p>For more on overloads and short circuits, read <a href='/news/4/'>What Is a Circuit Breaker? A Beginner's Guide</a>.</p><h2>Sources</h2><ul><li><a href='https://www.osha.gov/etools/construction/electrical-incidents/ground-fault-circuit-interrupters'>OSHA — Ground-Fault Circuit Interrupters</a></li><li><a href='https://www.cpsc.gov/s3fs-public/099_0.pdf'>U.S. Consumer Product Safety Commission — GFCI Fact Sheet</a></li></ul>"
+        },
         {
             "source": {
                 "id": null,

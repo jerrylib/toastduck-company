@@ -481,6 +481,12 @@ async function main() {
       title: `${a.title} | Toastduck`,
       description: (a.description || a.title || "").slice(0, 160),
     });
+    if (a.ogImage) {
+      html = html.replace(
+        /((?:property="og:image"|name="twitter:image")\s+content=")[^"]*"/g,
+        `$1${escapeHtml(new URL(a.ogImage, SITE_URL).href)}"`,
+      );
+    }
     html = injectBody(html, renderStaticNewsBody(a));
     writeHtml(`news/${a.url}/index.html`, html);
   }
