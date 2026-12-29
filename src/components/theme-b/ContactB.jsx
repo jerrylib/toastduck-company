@@ -1,4 +1,3 @@
-import Arrow from './Arrow';
 import { track } from "../../analytics";
 import { useState } from 'react';
 
