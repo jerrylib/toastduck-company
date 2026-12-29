@@ -1,3 +1,4 @@
+import AboutB from './theme-b/AboutB';
 import {
   HeroB,
   StatsB,
@@ -10,16 +11,17 @@ import {
 } from './theme-b';
 
 const Home = () => (
-  <>
+  <main>
     <HeroB />
     <StatsB />
-    <ServicesB />
     <CatalogueB />
+    <ServicesB />
     <WhyB />
+    <AboutB />
     <TeamB />
     <NewsroomB />
     <ContactB />
-  </>
+  </main>
 );
 
 export default Home;

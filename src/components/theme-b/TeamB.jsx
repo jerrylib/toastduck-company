@@ -30,7 +30,9 @@ const team = [
   {
     name: 'Ferris',
     role: 'Founder & CEO',
-    photo: 'https://images.toastduck.com/avator1.png',
+    photo: '/images/avator1.png',
+    width: 600,
+    height: 800,
     socials: [
       { type: 'facebook', href: 'https://www.facebook.com/share/1HX98Ym3K1/' },
       { type: 'x', href: 'https://x.com/ferrislee911' },
@@ -45,7 +47,9 @@ const team = [
   {
     name: 'Jenny',
     role: 'E-commerce Operations Manager',
-    photo: 'https://images.toastduck.com/avator3.png',
+    photo: '/images/avator3.png',
+    width: 600,
+    height: 803,
     socials: [
       { type: 'facebook', href: 'https://www.facebook.com/profile.php?id=100092165776596' },
       { type: 'whatsapp', href: 'https://wa.me/8613720881796' },
@@ -54,7 +58,9 @@ const team = [
   {
     name: 'Cassie',
     role: 'Marketing Manager',
-    photo: 'https://images.toastduck.com/avator2.jpg',
+    photo: '/images/avator2.jpg',
+    width: 1023,
+    height: 1365,
     socials: [
       { type: 'facebook', href: 'https://www.facebook.com/profile.php?id=61588692832933' },
       { type: 'linkedin', href: 'https://www.linkedin.com/in/cassie-huang-791537323/' },
@@ -67,16 +73,15 @@ const TeamB = () => (
   <section className="sec team" id="team">
     <div className="wrap">
       <div className="sec-head">
-        <span className="kicker">04 — Team</span>
-        <h2>People you will actually talk to</h2>
-        <p>No call centre. Three people, one shared inbox, and a WhatsApp line that answers.</p>
+        <span className="kicker">Our team</span>
+        <h2>Meet the people at Toastduck</h2>
       </div>
 
       <div className="team-grid">
         {team.map((member) => (
           <article className="member" key={member.name}>
             <div className="member-photo">
-              <img src={member.photo} alt={member.name} width="600" height="800" />
+              <img src={member.photo} alt="" loading="lazy" width={member.width} height={member.height} />
             </div>
             <div className="member-meta">
               <h3>{member.name}</h3>
@@ -88,7 +93,7 @@ const TeamB = () => (
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={social.type}
+                    aria-label={member.name + " on " + social.type}
                   >
                     {ICONS[social.type]}
                   </a>
