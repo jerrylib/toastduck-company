@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { brands } from "../config/catalog-links";
 
 export function CatalogLinks({ links, label }) {
@@ -24,3 +25,12 @@ export function BrandPage({ slug }) {
     </main>
   );
 }
+
+CatalogLinks.propTypes = {
+  links: PropTypes.arrayOf(PropTypes.shape({
+    label: PropTypes.string.isRequired,
+    url: PropTypes.string.isRequired,
+  })).isRequired,
+  label: PropTypes.string.isRequired,
+};
+BrandPage.propTypes = { slug: PropTypes.string.isRequired };

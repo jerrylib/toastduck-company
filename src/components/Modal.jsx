@@ -1,3 +1,4 @@
+import { track } from "../analytics";
 import { useState } from 'react';
 
 const Modal = () => {
@@ -31,6 +32,7 @@ const Modal = () => {
       });
 
       if (response.ok) {
+        track("generate_lead", "modal");
         alert('Thank you for your message! We will get back to you soon.');
         setFormData({ name: '', email: '', message: '' });
         // 关闭模态框

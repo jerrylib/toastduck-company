@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   HeroB,
   StatsB,
@@ -8,7 +7,7 @@ import {
   TeamB,
   NewsroomB,
   ContactB,
-} from './index';
+} from './theme-b';
 
 const Home = () => (
   <>

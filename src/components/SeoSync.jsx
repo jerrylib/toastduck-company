@@ -66,11 +66,14 @@ function parseProductsPath(pathname) {
   return null;
 }
 
+const productSEO = getProductSEO();
+
 export default function SeoSync() {
   const location = useLocation();
-  const productSEO = getProductSEO();
 
   useEffect(() => {
+    const sku = import.meta.env.FEATURED.find(s => new URL(s.url).pathname === location.pathname.replace(/\/+$/, "") + "/");
+    if (sku) return applySEO(sku);
     const brand = brands.find(item => new URL(item.url).pathname === location.pathname.replace(/\/+$/, "") + "/");
     if (brand) {
       applySEO(brand);
@@ -129,7 +132,7 @@ export default function SeoSync() {
     }
     // default: home
     applySEO(HOME_SEO);
-  }, [location.pathname, productSEO]);
+  }, [location.pathname]);
 
   return null;
 }

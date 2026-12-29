@@ -6,7 +6,7 @@
 .tb-inner {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--site-font);
   min-height: 60vh;
 }
 
@@ -35,7 +35,7 @@
 .tb-inner h4,
 .tb-inner h5,
 .tb-inner h6 {
-  font-family: var(--display);
+  font-family: var(--site-font);
   font-weight: 600;
   color: var(--ink);
   text-transform: none;
@@ -51,7 +51,7 @@
 .tb-inner li,
 .tb-inner td,
 .tb-inner th {
-  font-family: var(--sans);
+  font-family: var(--site-font);
 }
 
 .tb-inner a {
@@ -144,7 +144,7 @@
 .tb-inner thead th {
   background: #F7EBD9 !important;
   color: var(--ink) !important;
-  font-family: var(--mono);
+  font-family: var(--site-font);
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -172,7 +172,7 @@
 /* ---------- 品牌切换按钮 → pill ---------- */
 .tb-inner .flex > button,
 .tb-inner button[class*="rounded"] {
-  font-family: var(--sans);
+  font-family: var(--site-font);
 }
 
 .tb-inner .flex.justify-center > button {
@@ -194,7 +194,7 @@
 
 .tbx-head .eyebrow {
   display: block;
-  font-family: var(--mono);
+  font-family: var(--site-font);
   font-size: 11.5px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -268,7 +268,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--mono);
+  font-family: var(--site-font);
   font-size: 11.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -311,7 +311,7 @@
   border: 0;
   background: none;
   padding: 0;
-  font-family: var(--mono);
+  font-family: var(--site-font);
   font-size: 11.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -329,7 +329,7 @@
 .tb-inner .post-classic-body,
 .tb-inner .post-classic-body p,
 .tb-inner .post-classic-body li {
-  font-family: var(--sans);
+  font-family: var(--site-font);
   font-size: 16px;
   line-height: 1.8;
   color: #4A3630;
@@ -346,7 +346,7 @@
 }
 
 .tb-inner .post-meta {
-  font-family: var(--mono);
+  font-family: var(--site-font);
   font-size: 11.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -407,7 +407,7 @@
 /* 返回链接统一成小号大写字距 */
 .tb-inner a[href="/news"] {
   color: var(--accent) !important;
-  font-family: var(--mono);
+  font-family: var(--site-font);
   font-size: 11.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
