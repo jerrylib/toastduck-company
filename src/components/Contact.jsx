@@ -1,3 +1,4 @@
+import { track } from "../analytics";
 import { useState } from 'react';
 import { socialLinks } from '../config/social';
 
@@ -8,7 +9,6 @@ const Contact = () => {
     message: ''
   });
   const [isSending, setIsSending] = useState(false);
-  const [sendStatus, setSendStatus] = useState(null);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -35,7 +35,6 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSending(true);
-    setSendStatus(null);
 
     try {
       const response = await fetch('https://formspree.io/f/xqeyzqze', {
@@ -48,7 +47,7 @@ const Contact = () => {
       });
 
       if (response.ok) {
-        setSendStatus('success');
+        track("generate_lead", "contact");
         setFormData({ name: '', email: '', message: '' });
         alert('Thank you for your message! We will get back to you soon.');
       } else {
@@ -56,7 +55,6 @@ const Contact = () => {
       }
     } catch (error) {
       console.error('Form submission error:', error);
-      setSendStatus('error');
       alert('Failed to send message. Please try again or email us directly.');
     } finally {
       setIsSending(false);

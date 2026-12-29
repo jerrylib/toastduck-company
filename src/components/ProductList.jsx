@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import PRODUCTS from "../config/products";
 import { PRODUCT_CATALOG } from "../config/product-catalog";
 import ProductPageNotice from "./ProductPageNotice";
 import { SALES_BRANDS, SALES_CATEGORIES } from "../config/product-seo";
+
+const PRODUCTS = import.meta.env.SERIES;
 
 const ProductList = () => {
   const brands = [
@@ -115,7 +116,7 @@ const ProductList = () => {
                   >
                     <Link to={`/products/${encodeURIComponent(product.model)}/`}>{product.model}</Link> (
                     <span className="text-red-400 text-sm">
-                      {PRODUCTS[product.model]?.length || 0}
+                      {PRODUCTS[product.model]?.count || 0}
                     </span>
                     )
                   </td>

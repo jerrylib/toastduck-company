@@ -2,10 +2,15 @@ import { CatalogLinks } from "./CatalogLinks";
 import { seriesLinks, storeItemUrl } from "../config/catalog-links";
 import { useMemo, useEffect, useState } from "react";
 import { useParams, Link, useSearchParams } from "react-router-dom";
-import PRODUCTS from "../config/products";
+import { PAGE_SIZE, skuLinks } from "../config/series.js";
 import ProductPageNotice from "./ProductPageNotice";
 
-const PAGE_SIZE = 20;
+const series = import.meta.env.SERIES;
+
+function ProductSeriesDetail() {
+  const { type } = useParams();
+  return <Series key={type} />;
+}
 
 const formatPrice = (price, showPrice) => {
   let value = price;
@@ -54,7 +59,7 @@ const matchesKeyword = (item, keyword) => {
   return terms.every((term) => haystacks.some((text) => text.includes(term)));
 };
 
-const Tmax = () => {
+const Series = () => {
   const { type } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   // 当前放大预览的图片地址；null 表示关闭预览
@@ -69,7 +74,28 @@ const Tmax = () => {
   const openPreview = (url) => setPreviewUrl(url);
   const closePreview = () => setPreviewUrl(null);
 
-  const filtered = useMemo(() => PRODUCTS[type] || [], [type]);
+  const links = skuLinks(import.meta.env.FEATURED, type);
+  const entry = Object.hasOwn(series, type) ? series[type] : null;
+  const [rows, setRows] = useState(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (!entry) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    fetch(entry.url, { signal })
+      .then(response => {
+        if (!response.ok) throw new Error("Catalogue unavailable");
+        return response.json();
+      })
+      .then(data => {
+        if (!Array.isArray(data) || data.length !== entry.count) throw new Error("Incomplete catalogue");
+        if (!signal.aborted) setRows(data);
+      })
+      .catch(() => { if (!signal.aborted) setFailed(true); });
+    return () => controller.abort();
+  }, [entry, attempt]);
+  const filtered = useMemo(() => rows ?? [], [rows]);
 
   // 关键词变化时回到第 1 页，避免停留在超出搜索结果范围的页码；
   // 同时把 keyword 参数保留并写回 URL，方便刷新 / 分享后仍保持筛选。
@@ -150,6 +176,13 @@ const Tmax = () => {
     return pages;
   }, [currentPage, totalPages]);
 
+  if (!entry) return <main>Series not found. <Link to="/products/">Browse products</Link></main>;
+  if (failed) return <main role="alert">Unable to load products. <button onClick={() => {
+    setFailed(false);
+    setAttempt(n => n + 1);
+  }}>Retry</button></main>;
+  if (!rows) return <main role="status">Loading {type} products…</main>;
+
   return (
     <section className="section-lg bg-default mt-[30px]">
       <div className="container mx-auto px-4">
@@ -158,6 +191,7 @@ const Tmax = () => {
           <span className="eyebrow">Catalogue</span>
           <h1>{decodeURIComponent(type || "Products")}</h1>
           <CatalogLinks label="Related series and store models" links={seriesLinks(type)} />
+          {links.length > 0 && <CatalogLinks label="Model specifications" links={links} />}
           <p>
             Browse {filtered.length} {type} product models, specifications and indicative CNY prices. Compare
             model or order codes, check available options and request a supplier quote;
@@ -268,9 +302,9 @@ const Tmax = () => {
                         />
                       </button>
                     </td>
-                    <td className="px-3 py-1.5 text-xs md:text-sm font-mono whitespace-nowrap">
+                    <td className="px-3 py-1.5 text-xs md:text-sm whitespace-nowrap">
                       <a
-                        target="__blank"
+                        target="_blank" rel="noopener noreferrer"
                         href={storeItemUrl(type, item)}
                         className="text-sky-700 hover:text-sky-900 hover:underline"
                         title={item.orderId.toLowerCase()}
@@ -281,7 +315,7 @@ const Tmax = () => {
                     <td className="px-3 py-1.5 text-xs md:text-sm font-semibold text-gray-800 whitespace-nowrap">
                       {item.model}
                     </td>
-                    <td className="px-3 py-1.5 text-xs md:text-sm text-gray-600 font-mono">
+                    <td className="px-3 py-1.5 text-xs md:text-sm text-gray-600">
                       {(item.remark || "Request specifications").split("|").map((line, idx) => (
                         <div key={idx} className="whitespace-nowrap">
                           {line.trim()}
@@ -437,4 +471,4 @@ const Tmax = () => {
   );
 };
 
-export default Tmax;
+export default ProductSeriesDetail;

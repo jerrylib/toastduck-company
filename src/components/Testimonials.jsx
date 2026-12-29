@@ -97,7 +97,7 @@ const Testimonials = () => {
                     </svg>
                     <div className="quote-classic__text">
                       <p className="q text-base md:text-lg leading-relaxed italic mb-4 md:mb-8 text-gray-700">
-                        "{testimonials[currentTestimonial].text}"
+                        &ldquo;{testimonials[currentTestimonial].text}&rdquo;
                       </p>
                     </div>
                   </div>

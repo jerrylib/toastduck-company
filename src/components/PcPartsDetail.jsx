@@ -3,10 +3,10 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { PC_PARTS_DETAILS } from "../config/pc-parts-catalog";
 
 // Variant list for one /pc-parts model. Presentation is deliberately mirrored
-// from the /products/:type page (Tmax.jsx) so both catalogs feel identical:
+// from the /products/:type page (ProductSeriesDetail.jsx) so both catalogs feel identical:
 // notice -> Back + search -> Model/Specification/Price table -> pager -> note.
 //
-// Data stays fully separated from Tmax: this page reads PC_PARTS_DETAILS and
+// Data stays fully separated from ProductSeriesDetail: this page reads PC_PARTS_DETAILS and
 // nothing from PRODUCTS / the electrical product files. Columns specific to
 // the electrical catalog (Thumbnail, OrderId) are omitted because loose PC
 // parts carry neither.
@@ -16,21 +16,8 @@ const PAGE_SIZE = 20;
 const DEFAULT_IMAGE =
   "https://images.toastduck.com/default-01KPA529T747DE7ZV6D72A56TX.png";
 
-const formatPrice = (price) => {
-  if (price == null || price === "") {
-    return <span className="text-gray-400">On request</span>;
-  }
-  return (
-    <span className="font-bold text-rose-600">
-      {Number(price).toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      })}
-    </span>
-  );
-};
 
-// 没有图片时的占位块，尺寸与 Tmax 的缩略图列一致（96px 宽），避免表格跳动
+// 没有图片时的占位块，尺寸与 ProductSeriesDetail 的缩略图列一致（96px 宽），避免表格跳动
 const ThumbPlaceholder = () => (
   <div className="w-24 h-16 rounded border border-dashed border-gray-300 bg-gray-50 flex flex-col items-center justify-center text-gray-400">
     <svg
@@ -65,7 +52,7 @@ const PcPartsDetail = () => {
   const [keyword, setKeyword] = useState(
     () => searchParams.get("keyword") || ""
   );
-  // 图片放大预览（与 Tmax 相同的交互）；null 表示关闭
+  // 图片放大预览（与 ProductSeriesDetail 相同的交互）；null 表示关闭
   const [previewUrl, setPreviewUrl] = useState(null);
   // 加载失败的图片地址，失败后回退到占位块，避免出现浏览器的碎图图标
   const [failedImages, setFailedImages] = useState({});
@@ -83,7 +70,7 @@ const PcPartsDetail = () => {
   );
   const detail = key ? PC_PARTS_DETAILS[key] : null;
 
-  // 与 Tmax 一致：keyword 写回 URL，方便刷新 / 分享后保持筛选；
+  // 与 ProductSeriesDetail 一致：keyword 写回 URL，方便刷新 / 分享后保持筛选；
   // 做幂等判断，避免挂载时把地址栏已有的 ?page=N 抹掉。
   useEffect(() => {
     const kw = keyword.trim();
@@ -183,7 +170,7 @@ const PcPartsDetail = () => {
           </p>
         </header>
 
-        {/* Header：Back 按钮靠左，搜索框居中，同一行（与 Tmax 相同） */}
+        {/* Header：Back 按钮靠左，搜索框居中，同一行（与 ProductSeriesDetail 相同） */}
         <div className="relative mb-4 flex items-center justify-center">
           <Link
             to="/pc-parts/"
@@ -306,7 +293,7 @@ const PcPartsDetail = () => {
                       <td className="px-3 py-1.5 text-xs md:text-sm font-semibold text-gray-800 whitespace-nowrap">
                         {item.model}
                       </td>
-                      <td className="px-3 py-1.5 text-xs md:text-sm text-gray-600 font-mono">
+                      <td className="px-3 py-1.5 text-xs md:text-sm text-gray-600">
                         <div className="whitespace-nowrap">{item.spec}</div>
                       </td>
                       {/* <td className="px-3 py-1.5 text-xs md:text-sm text-right whitespace-nowrap">
@@ -329,7 +316,7 @@ const PcPartsDetail = () => {
           </table>
         </div>
 
-        {/* 可点击选择的分页栏（与 Tmax 同一套交互与样式） */}
+        {/* 可点击选择的分页栏（与 ProductSeriesDetail 同一套交互与样式） */}
         {totalPages > 1 && (
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-gray-200 bg-white px-4 py-3 mt-4 rounded-lg shadow-sm">
             <div className="text-sm text-gray-700">
@@ -427,7 +414,7 @@ const PcPartsDetail = () => {
         </p>
       </div>
 
-      {/* 图片放大预览 Lightbox（与 Tmax 相同） */}
+      {/* 图片放大预览 Lightbox（与 ProductSeriesDetail 相同） */}
       {previewUrl && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"

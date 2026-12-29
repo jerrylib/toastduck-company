@@ -1,3 +1,4 @@
+import { track } from "../../analytics";
 import { useState } from 'react';
 
 const ENDPOINT = 'https://formspree.io/f/xqeyzqze';
@@ -24,9 +25,10 @@ const ContactB = () => {
         body: JSON.stringify(form),
       });
       if (!res.ok) throw new Error('failed');
+      track("generate_lead", "homepage");
       setStatus('success');
       setForm({ name: '', email: '', message: '' });
-    } catch (error) {
+    } catch {
       setStatus('error');
     } finally {
       setSending(false);

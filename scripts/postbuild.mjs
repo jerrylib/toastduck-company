@@ -12,6 +12,10 @@ import {
   SALES_BRANDS,
   SALES_CATEGORIES,
 } from "../src/config/product-seo.js";
+import { PAGE_SIZE, skuLinks } from "../src/config/series.js";
+import { featured } from "./featured.mjs";
+import { renderToStaticMarkup } from "react-dom/server";
+import { renderSku } from "../src/components/sku.js";
 import PRODUCTS from "../src/config/products.js";
 import { brands, brandLinks, seriesLinks, storeItemUrl } from "../src/config/catalog-links.js";
 import { PRODUCT_CATALOG } from "../src/config/product-catalog.js";
@@ -23,7 +27,6 @@ import {
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const distDir = join(__dirname, "..", "dist");
-const STATIC_ROWS = 30;
 
 function renderLinks(links) {
   return `<ul>${links.map(({ url, label }) =>
@@ -104,7 +107,7 @@ function renderStaticProductBody({ brand, model, type, items }) {
       "Servo motor": "servo motors and drives",
     }[type] || type;
 
-  const rows = (items || []).slice(0, STATIC_ROWS);
+  const rows = (items || []).slice(0, PAGE_SIZE);
   const specs = {};
   for (const it of rows) {
     if (!it.remark) continue;
@@ -115,6 +118,7 @@ function renderStaticProductBody({ brand, model, type, items }) {
   }
   const specKeys = Object.keys(specs).slice(0, 12);
 
+  const links = skuLinks(featured, model);
   const tableRows = rows
     .map((it) => {
       const spec = String(it.remark || "")
@@ -157,6 +161,7 @@ ${tableRows}
       model,
     )} ${escapeHtml(typeLong)} with reference prices and specifications. Toastduck International is a Hong Kong-based supplier of industrial electrical components, serving global clients since 2023.</p>
     <nav aria-label="Related series and store models">${renderLinks(seriesLinks(model))}</nav>
+${links.length ? `<nav aria-label="Model specifications">${renderLinks(links)}</nav>` : ""}
 ${specsHtml}
 ${tableHtml}
     <h2>Order ${escapeHtml(model)} from Toastduck</h2>
@@ -315,7 +320,7 @@ function buildSitemap(productRoutes, newsRoutes, pcPartsRoutes = []) {
   urls.push({ loc: `${SITE_URL}/news/`, priority: "0.6", changefreq: "daily" });
   urls.push({ loc: `${SITE_URL}/products/`, priority: "0.7", changefreq: "weekly" });
   urls.push({ loc: `${SITE_URL}/pc-parts/`, priority: "0.7", changefreq: "weekly" });
-  for (const r of productRoutes) {
+  for (const r of [...productRoutes, ...featured]) {
     urls.push({ loc: r.url, priority: "0.8", changefreq: "weekly" });
   }
   for (const r of pcPartsRoutes) {
@@ -437,6 +442,16 @@ async function main() {
     writeHtml(`products/${route.model}/index.html`, html);
   }
 
+  for (const sku of featured) {
+    const { item } = sku;
+    let html = renderPage(template, sku);
+    html = injectBody(html, '<div id="root">' + renderToStaticMarkup(renderSku(sku)) + '</div>');
+    html = injectJsonLd(html, renderProductJsonLd({
+      ...sku, model: item.orderId, image: item.url, price: item.showPrice || item.price,
+    }));
+    writeHtml("products/" + sku.series + "/" + item.orderId + "/index.html", html);
+  }
+
   // /news index page
   const newsIndexHtml = (() => {
     let html = renderPage(template, {
@@ -474,7 +489,7 @@ async function main() {
   const sitemap = buildSitemap(productRoutes, newsRoutes, pcPartsRoutes);
   writeFileSync(join(distDir, "sitemap.xml"), sitemap, "utf-8");
   console.log(
-    `  wrote sitemap.xml (${productRoutes.length + pcPartsRoutes.length + brands.length + 4 + newsRoutes.length} URLs)`,
+    `  wrote sitemap.xml (${productRoutes.length + featured.length + pcPartsRoutes.length + brands.length + 4 + newsRoutes.length} URLs)`,
   );
 
   console.log("Post-build SEO prerender complete.");

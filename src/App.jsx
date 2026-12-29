@@ -1,6 +1,7 @@
 import { BrandPage, CatalogLinks } from "./components/CatalogLinks";
 import { brands, brandLinks } from "./config/catalog-links";
-import React, { useEffect } from "react";
+import PropTypes from "prop-types";
+import { lazy, Suspense, useEffect } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -9,7 +10,6 @@ import {
   useNavigate,
 } from "react-router-dom";
 import {
-  Preloader,
   Home,
   NavB,
   FooterB,
@@ -19,8 +19,9 @@ import {
   ProductList,
   PcPartsList,
   PcPartsDetail,
-  Tmax,
 } from "./components";
+import { renderSku } from "./components/sku";
+import { track } from "./analytics";
 import SeoSync from "./components/SeoSync";
 import "./App.css";
 import "./styles/theme-b.css";
@@ -28,18 +29,17 @@ import "./styles/theme-b-inner.css";
 
 import { HashRedirect } from "./HashRedirect";
 
-// Main site home page. This project is served from company.toastduck.com,
-// while the marketing home lives on www.toastduck.com — so the Products
-// button jumps to the external page instead of an in-app route.
-const MAIN_SITE_HOME_URL = "https://www.toastduck.com/products";
+const ProductSeriesDetail = lazy(() => import("./components/ProductSeriesDetail"));
+WhatsappButton.propTypes = {
+  number: PropTypes.string.isRequired,
+  name: PropTypes.string,
+  passClassName: PropTypes.string,
+};
 
 function ProductsButton() {
   const navigate = useNavigate();
   return (
     <button
-      // onClick={() => {
-      //   window.location.href = MAIN_SITE_HOME_URL;
-      // }}
       onClick={() => navigate("/products/")}
       className="ui-to-top-products"
       aria-label="Go to Products"
@@ -114,7 +114,10 @@ function WhatsappButton(props) {
       ) : null}
       <button
         title={`Chat on WhatsApp${WHATSAPP_NAME ? ` – ${WHATSAPP_NAME}` : ""}: ${WHATSAPP_NUMBER}`}
-        onClick={() => window.open(WHATSAPP_URL, "_blank")}
+        onClick={() => {
+          track("whatsapp_click", "floating");
+          window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer");
+        }}
         className="ui-to-top-whatsapp"
         aria-label={`Chat on WhatsApp${WHATSAPP_NAME ? ` with ${WHATSAPP_NAME}` : ""}`}
       >
@@ -167,7 +170,7 @@ function ScrollToHash() {
     }, 80);
 
     return () => window.clearInterval(timer);
-  }, [location.key, location.pathname, location.hash]);
+  }, [location]);
 
   return null;
 }
@@ -191,7 +194,10 @@ function App() {
           <Route path="/news" element={inner(<NewsList />)} />
           <Route path="/news/:id" element={inner(<NewsDetail />)} />
           <Route path="/products" element={inner(<ProductList />)} />
-          <Route path="/products/:type" element={inner(<Tmax />)} />
+          {import.meta.env.FEATURED.map(sku => (
+            <Route key={sku.url} path={new URL(sku.url).pathname} element={inner(renderSku(sku))} />
+          ))}
+          <Route path="/products/:type" element={inner(<Suspense fallback={<p role="status">Loading products…</p>}><ProductSeriesDetail /></Suspense>)} />
           <Route path="/pc-parts" element={inner(<PcPartsList />)} />
           <Route path="/pc-parts/:model" element={inner(<PcPartsDetail />)} />
           {/* 未知路径不再白屏，回首页 */}

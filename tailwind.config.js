@@ -2,7 +2,11 @@
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
-    extend: {},
+    fontFamily: {
+      sans: ["var(--site-font)"],
+      serif: ["var(--site-font)"],
+      mono: ["var(--site-font)"],
+    },
   },
   plugins: [],
 };

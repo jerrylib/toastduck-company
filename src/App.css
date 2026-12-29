@@ -2,6 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --site-font: "Inter", system-ui, -apple-system, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --bs-font-sans-serif: var(--site-font);
+  --bs-font-monospace: var(--site-font);
+}
+
+/* Bootstrap and the original template set families directly on these text
+   elements. Target them explicitly so icon classes keep their own fonts. */
+html, body, h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.heading-1, .heading-2, .heading-3, .heading-4, .heading-5, .heading-6,
+button, input, select, optgroup, textarea, .btn, .btn-link, .tooltip, .popover,
+code, .code, .box-counter__title, .box-counter__wrap > *,
+.list-terms dt, .list-terms-inline dt, .list-nav > li, .quote-centered__text,
+.pagination-classic li a, .pagination-classic li span, .lg-outer .lg-dropdown a {
+  font-family: var(--site-font);
+}
+
 /* Floating side buttons (right edge). Vertical offsets are spaced 5px apart:
    back-to-top arrow / PC parts (bottom row) → Products → WhatsApp #2 → WhatsApp #1 */
 @layer components {
