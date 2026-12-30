@@ -1,0 +1,29 @@
+{
+  "slug": "toastduck-new-year-2027",
+  "collectedAt": "2026-12-30",
+  "official": [
+    {
+      "label": "Toastduck International Business Co., Limited",
+      "url": "https://company.toastduck.com/",
+      "kind": "site",
+      "accessed": "2026-12-30",
+      "note": "The company website identifies Toastduck International Business Co., Limited (多士達國際商務有限公司) and its Hong Kong location. The About Toastduck section describes customer enquiries for individual parts and project lists."
+    }
+  ],
+  "youtube": [],
+  "x": [],
+  "reddit": [],
+  "other": [],
+  "media": [
+    {
+      "path": "/images/home-post-3-418x315.jpg",
+      "usage": "News listing thumbnail",
+      "description": "Two people exchanging a fist bump across a desk.",
+      "source": "Existing Toastduck website asset"
+    }
+  ],
+  "gaps": [
+    "The greeting is an original company message. No third-party commentary or videos are quoted.",
+    "The built-in image generator was unavailable. No custom poster was generated."
+  ]
+}

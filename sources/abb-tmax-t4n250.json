@@ -1,0 +1,34 @@
+{
+  "slug": "abb-tmax-t4n250",
+  "collectedAt": "2026-12-30",
+  "official": [
+    {
+      "label": "Tmax. T Generation. Low voltage moulded-case circuit-breakers up to 1600 A",
+      "author": "ABB SACE S.p.A.",
+      "kind": "doc",
+      "url": "https://search.abb.com/library/Download.aspx?DocumentID=1SDC210015D0201&LanguageCode=en&DocumentPartId=&Action=Launch",
+      "accessed": "2026-12-30",
+      "date": "2006-03",
+      "edition": "Preliminary · 1SDC210015D0201",
+      "sha256": "fa3b89fe8b90f5d25c6c2142b38876491038f163314d9d21f33717862c882156",
+      "note": "从 ABB Library 下载并核对英文原版 PDF，共 382 页。页码按阅读器从封面起算。",
+      "evidence": [
+        {"pages": [1,382], "note": "封面标为 Preliminary，封底注明 03/2006，特性与尺寸需 ABB SACE 确认。"},
+        {"pages": [30,31], "note": "配电断路器电气特性跨页表。交流 50/60 Hz，T4 的 N/S/H 三列 Icu 在 380/415 V 下依次为 36/50/70 kA，在 440 V 下为 30/40/65 kA，在 690 V 下为 20/25/40 kA。"},
+        {"pages": [34,36], "note": "热元件保护过载，磁元件保护短路。T4 TMA 的 I1 为 0.7 至 1 倍 In，基准温度 40 °C。I3 为 5 至 10 倍 In，磁动作阈值公差 ±20%。四极中性极保护比例参照相极整定值。"},
+        {"pages": [142], "note": "印刷页 4/2，示例 1。另一台 T4N 250 的 In 为 250 A，I1 取 225 A，过载电流 2 倍 I1 时热态 21.4 至 105.3 秒，冷态 105.3 至 357.8 秒。"},
+        {"pages": [334], "note": "印刷页 7/12。T4 250 四极、固定式、前接线，40 °C 下 Iu 为 250 A。N 列 415 V 下 Icu 为 36 kA。In 125 A、I3 625 至 1250 A 的两行中，N=50% 对应 1SDA054185R1，N=100% 对应 1SDA054271R1。"}
+      ],
+      "calculations": ["0.7 × 125 A = 87.5 A", "5 × 125 A = 625 A", "10 × 125 A = 1250 A", "2 × 225 A = 450 A"]
+    }
+  ],
+  "youtube": [],
+  "x": [],
+  "reddit": [],
+  "other": [],
+  "gaps": [
+    "订货号只反映上述版本，现行供货状态和替代关系未验证。",
+    "未引用社区评价或视频。按用户选择交付文章和来源。",
+    "本机未找到 fleet-go，未执行 Gemini 写作及 Claude 独立复核。"
+  ]
+}

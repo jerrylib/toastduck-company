@@ -80,7 +80,7 @@ const NewsList = () => {
                 aria-label={item.title}
               >
                 <img
-                  src={item.urlToImage}
+                  src={item.thumbnail || item.urlToImage}
                   alt={item.title}
                   width="640"
                   height="400"

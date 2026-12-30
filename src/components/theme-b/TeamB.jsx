@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from "react";
+
 const ICONS = {
   facebook: (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -28,83 +30,336 @@ const ICONS = {
 
 const team = [
   {
-    name: 'Ferris',
-    role: 'Founder & CEO',
-    photo: '/images/avator1.png',
-    width: 600,
-    height: 800,
+    name: "Ferris",
+    role: "Founder & CEO",
+    photo: "/images/avator1.png",
     socials: [
-      { type: 'facebook', href: 'https://www.facebook.com/share/1HX98Ym3K1/' },
-      { type: 'x', href: 'https://x.com/ferrislee911' },
+      { type: "facebook", href: "https://www.facebook.com/share/1HX98Ym3K1/" },
+      { type: "x", href: "https://x.com/ferrislee911" },
       {
-        type: 'linkedin',
-        href: 'https://www.linkedin.com/company/%E5%A4%9A%E5%A3%AB%E9%81%94%E5%9C%8B%E9%9A%9B%E5%95%86%E5%8B%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/?viewAsMember=true',
+        type: "linkedin",
+        href: "https://www.linkedin.com/company/%E5%A4%9A%E5%A3%AB%E9%81%94%E5%9C%8B%E9%9A%9B%E5%95%86%E5%8B%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/?viewAsMember=true",
       },
-      { type: 'youtube', href: 'https://www.youtube.com/@ferris-gogogo' },
-      { type: 'whatsapp', href: 'https://wa.me/8617605010609' },
+      { type: "youtube", href: "https://www.youtube.com/@ferris-gogogo" },
+      { type: "whatsapp", href: "https://wa.me/8617605010609" },
     ],
   },
   {
-    name: 'Jenny',
-    role: 'E-commerce Operations Manager',
-    photo: '/images/avator3.png',
-    width: 600,
-    height: 803,
+    name: "Mike",
+    role: "CTO",
+    photo:
+      "https://images.toastduck.com/headshotmaster_image_1798607103720.png",
+    socials: [],
+  },
+  {
+    name: "Cassie",
+    role: "Marketing Manager",
+    photo: "/images/avator2.jpg",
     socials: [
-      { type: 'facebook', href: 'https://www.facebook.com/profile.php?id=100092165776596' },
-      { type: 'whatsapp', href: 'https://wa.me/8613720881796' },
+      {
+        type: "facebook",
+        href: "https://www.facebook.com/profile.php?id=61588692832933",
+      },
+      {
+        type: "linkedin",
+        href: "https://www.linkedin.com/in/cassie-huang-791537323/",
+      },
+      { type: "whatsapp", href: "https://wa.me/8613859190905" },
     ],
   },
   {
-    name: 'Cassie',
-    role: 'Marketing Manager',
-    photo: '/images/avator2.jpg',
-    width: 1023,
-    height: 1365,
+    name: "Jenny",
+    role: "E-commerce Operations Manager",
+    photo: "/images/avator3.png",
     socials: [
-      { type: 'facebook', href: 'https://www.facebook.com/profile.php?id=61588692832933' },
-      { type: 'linkedin', href: 'https://www.linkedin.com/in/cassie-huang-791537323/' },
-      { type: 'whatsapp', href: 'https://wa.me/8613859190905' },
+      {
+        type: "facebook",
+        href: "https://www.facebook.com/profile.php?id=100092165776596",
+      },
+      { type: "whatsapp", href: "https://wa.me/8613720881796" },
     ],
   },
 ];
 
-const TeamB = () => (
-  <section className="sec team" id="team">
-    <div className="wrap">
-      <div className="sec-head">
-        <span className="kicker">Our team</span>
-        <h2>Meet the people at Toastduck</h2>
-      </div>
+const members = import.meta.env.DEV ? [...team] : team;
 
-      <div className="team-grid">
-        {team.map((member) => (
-          <article className="member" key={member.name}>
-            <div className="member-photo">
-              <img src={member.photo} alt="" loading="lazy" width={member.width} height={member.height} />
-            </div>
-            <div className="member-meta">
-              <h3>{member.name}</h3>
-              <span>{member.role}</span>
-              <div className="member-social">
-                {member.socials.map((social) => (
-                  <a
-                    key={social.type + social.href}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={member.name + " on " + social.type}
+const autoplayGap = 100;
+const pixelsPerSecond = 24;
+
+function advance(el, direction) {
+  el.classList.remove("auto-moving", "free-scroll");
+  const stride = el.children[1].offsetLeft - el.children[0].offsetLeft;
+  if (direction < 0 && el.scrollLeft < 1) {
+    el.scrollTo({ left: stride * members.length, behavior: "instant" });
+  }
+  el.scrollBy({ left: direction * stride });
+}
+
+const TeamB = () => {
+  const track = useRef(null);
+  const drag = useRef(null);
+  const [position, setPosition] = useState(0);
+  const [visible, setVisible] = useState(1);
+  const [paused, setPaused] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [touching, setTouching] = useState(false);
+  const [inView, setInView] = useState(false);
+  const looping = visible < 1;
+
+  useEffect(() => {
+    const el = track.current;
+    const update = () => {
+      const cycle = el.children[members.length]
+        ? el.children[members.length].offsetLeft - el.children[0].offsetLeft
+        : 0;
+      const gap = parseFloat(getComputedStyle(el).columnGap);
+      const width = cycle ? cycle - gap : el.scrollWidth;
+      setVisible(el.clientWidth >= width - 1 ? 1 : el.clientWidth / width);
+      setPosition(cycle ? (el.scrollLeft % cycle) / cycle : 0);
+    };
+    // Return to the matching original after crossing into the repeated cards.
+    const wrap = () => {
+      if (el.classList.contains("auto-moving")) return;
+      const copy = el.children[members.length];
+      if (!copy || drag.current !== null) return;
+      const cycle = copy.offsetLeft - el.children[0].offsetLeft;
+      if (el.scrollLeft >= cycle - 1) {
+        el.scrollTo({
+          left: Math.max(0, el.scrollLeft - cycle),
+          behavior: "instant",
+        });
+      }
+    };
+    let wrapTimer;
+    const onScroll = () => {
+      update();
+      clearTimeout(wrapTimer);
+      wrapTimer = setTimeout(wrap, 150);
+    };
+    const viewport = new IntersectionObserver(([entry]) =>
+      setInView(entry.isIntersecting),
+    );
+    viewport.observe(el);
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    el.addEventListener("scroll", onScroll);
+    el.addEventListener("scrollend", wrap);
+    update();
+    return () => {
+      observer.disconnect();
+      viewport.disconnect();
+      el.removeEventListener("scrollend", wrap);
+      clearTimeout(wrapTimer);
+      el.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!looping || paused || hovered || focused || touching || !inView) return;
+    const el = track.current;
+    let timer;
+    let frame;
+    const stop = () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      el.classList.remove("auto-moving");
+    };
+    const move = () => {
+      if (!el.children[members.length]) return;
+      const cycle =
+        el.children[members.length].offsetLeft - el.children[0].offsetLeft;
+      const stride = cycle / members.length;
+      const start = el.scrollLeft;
+      const end = Math.round(Math.ceil((start + 1) / stride) * stride);
+      const started = performance.now();
+      el.classList.add("auto-moving", "free-scroll");
+      const tick = (now) => {
+        if (!el.classList.contains("auto-moving")) return;
+        const left = Math.min(
+          end,
+          start + ((now - started) * pixelsPerSecond) / 1000,
+        );
+        el.scrollLeft = left >= cycle ? left - cycle : left;
+        if (left < end) frame = requestAnimationFrame(tick);
+        else timer = setTimeout(move, autoplayGap);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+    const schedule = () => {
+      stop();
+      if (!document.hidden) timer = setTimeout(move, autoplayGap);
+    };
+    const manualScroll = () => {
+      if (!el.classList.contains("auto-moving")) schedule();
+    };
+    schedule();
+    el.addEventListener("scroll", manualScroll);
+    document.addEventListener("visibilitychange", schedule);
+    return () => {
+      stop();
+      el.removeEventListener("scroll", manualScroll);
+      document.removeEventListener("visibilitychange", schedule);
+    };
+  }, [looping, paused, hovered, focused, touching, inView]);
+
+  function startDrag(e) {
+    if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("a"))
+      return;
+    const el = e.currentTarget;
+    e.preventDefault();
+    el.setPointerCapture(e.pointerId);
+    drag.current = e.clientX + el.scrollLeft;
+    el.classList.add("dragging");
+  }
+
+  return (
+    <section className="sec team" id="team">
+      <div className="wrap">
+        <div className="team-heading">
+          <div className="sec-head">
+            <span className="kicker">Our team</span>
+            <h2>Meet the people at Toastduck</h2>
+          </div>
+
+          {looping && (
+            <div className="team-controls">
+              <button
+                type="button"
+                aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+                onClick={() => setPaused((value) => !value)}
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d={
+                      paused ? "M5 2L18 10 5 18Z" : "M4 3h4v14H4zM12 3h4v14h-4z"
+                    }
+                  />
+                </svg>
+              </button>
+              {[-1, 1].map((dir) => (
+                <button
+                  key={dir}
+                  type="button"
+                  aria-label={
+                    dir < 0 ? "Previous team member" : "Next team member"
+                  }
+                  onClick={() => advance(track.current, dir)}
+                >
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    aria-hidden="true"
                   >
-                    {ICONS[social.type]}
-                  </a>
-                ))}
-              </div>
+                    <path
+                      transform={dir < 0 ? "rotate(180 12 12)" : undefined}
+                      d="M3 12h17m-7-7 7 7-7 7"
+                    />
+                  </svg>
+                </button>
+              ))}
             </div>
-          </article>
-        ))}
+          )}
+        </div>
+        <div
+          className={
+            members.length === 3 ? "team-track team-small" : "team-track"
+          }
+          ref={track}
+          tabIndex={0}
+          role="group"
+          aria-label="Team members"
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse") setHovered(true);
+          }}
+          onPointerLeave={() => setHovered(false)}
+          onFocus={(e) => setFocused(e.target.matches(":focus-visible"))}
+          onBlur={() => setFocused(false)}
+          onTouchStart={() => setTouching(true)}
+          onTouchEnd={() => setTouching(false)}
+          onTouchCancel={() => setTouching(false)}
+          onPointerDown={startDrag}
+          onPointerMove={(e) => {
+            if (drag.current !== null)
+              e.currentTarget.scrollLeft = drag.current - e.clientX;
+          }}
+          onLostPointerCapture={(e) => {
+            drag.current = null;
+            e.currentTarget.classList.remove("dragging", "free-scroll");
+          }}
+        >
+          {(looping ? members.concat(members) : members).map(
+            (member, index) => (
+              <article
+                className="member"
+                key={index}
+                aria-hidden={index >= members.length || undefined}
+              >
+                <div className="member-photo">
+                  {member.photo ? (
+                    <img
+                      draggable="false"
+                      src={member.photo}
+                      alt=""
+                      loading="lazy"
+                      width={member.width}
+                      height={member.height}
+                    />
+                  ) : (
+                    <svg viewBox="0 0 300 400" aria-hidden="true">
+                      <circle cx="150" cy="145" r="62" />
+                      <path d="M18 400Q23 236 150 236T282 400Z" />
+                    </svg>
+                  )}
+                </div>
+                <div className="member-meta">
+                  <h3>{member.name}</h3>
+                  <span>{member.role}</span>
+                  <div className="member-social">
+                    {member.socials.map((social) => (
+                      <a
+                        key={social.type + social.href}
+                        href={social.href}
+                        tabIndex={index >= members.length ? -1 : undefined}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={member.name + " on " + social.type}
+                      >
+                        {ICONS[social.type]}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ),
+          )}
+        </div>
+        {looping && (
+          <div className="team-progress" aria-hidden="true">
+            <div
+              style={{
+                width: 100 / members.length + "%",
+                marginLeft:
+                  Math.min(position, 1 - 1 / members.length) * 100 + "%",
+              }}
+            />
+          </div>
+        )}
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default TeamB;
