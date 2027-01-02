@@ -5,7 +5,7 @@ const list = [
     price: "113778.23",
     showPrice: "51200.21",
     remark: "Series: ATV600 | Rated motor power: Light duty 250kW / Heavy duty 220kW | Number of phases: Three-phase | Power supply voltage: AC380-480V | Application type: General purpose",
-    url: "https://images.toastduck.com/04157a01!450450.jpg",
+    url: "https://images.toastduck.com/ATV600/e3c96c053f15de42c21bb5e6d3998573155dbe9c87910dc956612fb8af5e3a4c.png",
   },
 ];
 export default list;

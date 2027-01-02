@@ -5,7 +5,7 @@ const list = [
     price: "10810.00",
     showPrice: "6486.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 11kW / Heavy duty 7.5kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/6c3ded217ea2ff7d.jpg",
+    url: "https://images.toastduck.com/ACS880/c89c7bf3f59c40f704d9a1a20e85958903d044ca17bce1aa782d91d78dba05d1.avif",
   },
   {
     orderId: "3ABD00035950-D",
@@ -13,7 +13,7 @@ const list = [
     price: "25730.00",
     showPrice: "15438.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 55kW / Heavy duty 45kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/b1b33eac573904c8.jpg",
+    url: "https://images.toastduck.com/ACS880/09255feec1acc290d5ff55ad6d1e608e52f0da5e4979023b538323bbf960a5bd.avif",
   },
   {
     orderId: "3ABD00035958-D",
@@ -21,7 +21,7 @@ const list = [
     price: "6690.00",
     showPrice: "4014.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 0.75kW / Heavy duty 0.55kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/edff3feb67103517.jpg",
+    url: "https://images.toastduck.com/ACS880/c89c7bf3f59c40f704d9a1a20e85958903d044ca17bce1aa782d91d78dba05d1.avif",
   },
   {
     orderId: "3ABD00035961-D",
@@ -29,7 +29,7 @@ const list = [
     price: "7100.00",
     showPrice: "4260.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 2.2kW / Heavy duty 1.5kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/ef3729e4aaba4baf.jpg",
+    url: "https://images.toastduck.com/ACS880/c89c7bf3f59c40f704d9a1a20e85958903d044ca17bce1aa782d91d78dba05d1.avif",
   },
   {
     orderId: "3ABD00035965-D",
@@ -37,23 +37,7 @@ const list = [
     price: "9390.00",
     showPrice: "5634.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 7.5kW / Heavy duty 5.5kW | Number of phases: Three-phase | Power supply voltage: AC400V | Application type: General purpose",
-    url: "https://images.toastduck.com/9ad4a190f2a0aa62.jpg",
-  },
-  {
-    orderId: "3ABD00032627-D",
-    model: "ACS880-01-061A-3",
-    price: "17380.00",
-    showPrice: "10428.00",
-    remark: "Series: ACS880 | Rated motor power: Light duty 30kW / Heavy duty 22kW | Number of phases: Three-phase | Power supply voltage: AC400V | Application type: General purpose",
-    url: "https://images.toastduck.com/0f47eea12daf2169.jpg",
-  },
-  {
-    orderId: "3ABD00035956-D",
-    model: "ACS880-01-363A-3",
-    price: "71150.00",
-    showPrice: "42690.00",
-    remark: "Series: ACS880 | Rated motor power: Light duty 200kW / Heavy duty 160kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/03e2923e19311191.jpg",
+    url: "https://images.toastduck.com/ACS880/c89c7bf3f59c40f704d9a1a20e85958903d044ca17bce1aa782d91d78dba05d1.avif",
   },
   {
     orderId: "3ABD00035959-D",
@@ -61,7 +45,7 @@ const list = [
     price: "6790.00",
     showPrice: "4074.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 1.1kW / Heavy duty 0.75kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/5bb8c756e857ebad.jpg",
+    url: "https://images.toastduck.com/ACS880/c89c7bf3f59c40f704d9a1a20e85958903d044ca17bce1aa782d91d78dba05d1.avif",
   },
   {
     orderId: "3ABD00035962-D",
@@ -69,7 +53,7 @@ const list = [
     price: "7510.00",
     showPrice: "4506.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 3kW / Heavy duty 2.2kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/af2e821e268c44a5.jpg",
+    url: "https://images.toastduck.com/ACS880/c89c7bf3f59c40f704d9a1a20e85958903d044ca17bce1aa782d91d78dba05d1.avif",
   },
   {
     orderId: "3ABD00035963-D",
@@ -77,7 +61,7 @@ const list = [
     price: "8060.00",
     showPrice: "4836.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 4kW / Heavy duty 3kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/8c1aad733a34d61a.jpg",
+    url: "https://images.toastduck.com/ACS880/c89c7bf3f59c40f704d9a1a20e85958903d044ca17bce1aa782d91d78dba05d1.avif",
   },
   {
     orderId: "3ABD00035964-D",
@@ -85,7 +69,7 @@ const list = [
     price: "8720.00",
     showPrice: "5232.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 5.5kW / Heavy duty 4kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/c660fc912a45368f.jpg",
+    url: "https://images.toastduck.com/ACS880/c89c7bf3f59c40f704d9a1a20e85958903d044ca17bce1aa782d91d78dba05d1.avif",
   },
   {
     orderId: "3ABD00035967-D",
@@ -93,7 +77,7 @@ const list = [
     price: "12590.00",
     showPrice: "7554.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 15kW / Heavy duty 11kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/70e6aa0b9d188fbf.jpg",
+    url: "https://images.toastduck.com/ACS880/c89c7bf3f59c40f704d9a1a20e85958903d044ca17bce1aa782d91d78dba05d1.avif",
   },
   {
     orderId: "3ABD00035968-D",
@@ -101,7 +85,7 @@ const list = [
     price: "13620.00",
     showPrice: "8172.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 18.5kW / Heavy duty 15kW | Number of phases: Three-phase | Power supply voltage: AC400V | Application type: General purpose",
-    url: "https://images.toastduck.com/4c0b7d0c9f981e9d.jpg",
+    url: "https://images.toastduck.com/ACS880/c89c7bf3f59c40f704d9a1a20e85958903d044ca17bce1aa782d91d78dba05d1.avif",
   },
   {
     orderId: "3ABD00032626-D",
@@ -109,7 +93,15 @@ const list = [
     price: "15020.00",
     showPrice: "9012.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 22kW / Heavy duty 18.5kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/70a19486e2ab9b96.jpg",
+    url: "https://images.toastduck.com/ACS880/6aef6b4d59f8c49c2f78b04b294e8dd8520ea7f529aba6aa3847ca7bc808e8a1.avif",
+  },
+  {
+    orderId: "3ABD00032627-D",
+    model: "ACS880-01-061A-3",
+    price: "17380.00",
+    showPrice: "10428.00",
+    remark: "Series: ACS880 | Rated motor power: Light duty 30kW / Heavy duty 22kW | Number of phases: Three-phase | Power supply voltage: AC400V | Application type: General purpose",
+    url: "https://images.toastduck.com/ACS880/6aef6b4d59f8c49c2f78b04b294e8dd8520ea7f529aba6aa3847ca7bc808e8a1.avif",
   },
   {
     orderId: "3ABD00035949-D",
@@ -117,7 +109,7 @@ const list = [
     price: "21580.00",
     showPrice: "12948.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 45kW / Heavy duty 37kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/f9cfa411676b95af.jpg",
+    url: "https://images.toastduck.com/ACS880/6aef6b4d59f8c49c2f78b04b294e8dd8520ea7f529aba6aa3847ca7bc808e8a1.avif",
   },
   {
     orderId: "3ABD00035951-D",
@@ -125,7 +117,7 @@ const list = [
     price: "30050.00",
     showPrice: "18030.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 75kW / Heavy duty 55kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/0c5d28897cc20487.jpg",
+    url: "https://images.toastduck.com/ACS880/c2559d2b6b5be340d8f574966dcf15a48121f60a10b5e86bf72c5d2074369517.avif",
   },
   {
     orderId: "3ABD00035952-D",
@@ -133,7 +125,7 @@ const list = [
     price: "40450.00",
     showPrice: "24270.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 90kW / Heavy duty 75kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/7f359fe8d960e36c.jpg",
+    url: "https://images.toastduck.com/ACS880/c2559d2b6b5be340d8f574966dcf15a48121f60a10b5e86bf72c5d2074369517.avif",
   },
   {
     orderId: "3ABD00035953-D",
@@ -141,7 +133,7 @@ const list = [
     price: "45720.00",
     showPrice: "27432.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 110kW / Heavy duty 90kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/cd3a7b0eae0393c7.jpg",
+    url: "https://images.toastduck.com/ACS880/c2559d2b6b5be340d8f574966dcf15a48121f60a10b5e86bf72c5d2074369517.avif",
   },
   {
     orderId: "3ABD00035954-D",
@@ -149,15 +141,7 @@ const list = [
     price: "53410.00",
     showPrice: "32046.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 132kW / Heavy duty 110kW | Number of phases: Three-phase | Power supply voltage: AC400V | Application type: General purpose",
-    url: "https://images.toastduck.com/40193fa6e440fadd.jpg",
-  },
-  {
-    orderId: "ACS880-01-156A-5+E201",
-    model: "ACS880-01-156A-5+E201",
-    price: "44890.00",
-    showPrice: "28518.36",
-    remark: "Series: ACS880 | Rated motor power: 90KW | Number of phases: Three-phase",
-    url: "https://images.toastduck.com/0!450450.jpg",
+    url: "https://images.toastduck.com/ACS880/c2559d2b6b5be340d8f574966dcf15a48121f60a10b5e86bf72c5d2074369517.avif",
   },
   {
     orderId: "3ABD00035955-D",
@@ -165,7 +149,15 @@ const list = [
     price: "63450.00",
     showPrice: "38070.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 160kW / Heavy duty 132kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/26e62974f0cc4f4a.jpg",
+    url: "https://images.toastduck.com/ACS880/c2559d2b6b5be340d8f574966dcf15a48121f60a10b5e86bf72c5d2074369517.avif",
+  },
+  {
+    orderId: "3ABD00035956-D",
+    model: "ACS880-01-363A-3",
+    price: "71150.00",
+    showPrice: "42690.00",
+    remark: "Series: ACS880 | Rated motor power: Light duty 200kW / Heavy duty 160kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
+    url: "https://images.toastduck.com/ACS880/c2559d2b6b5be340d8f574966dcf15a48121f60a10b5e86bf72c5d2074369517.avif",
   },
   {
     orderId: "3ABD00035957-D",
@@ -173,7 +165,7 @@ const list = [
     price: "78750.00",
     showPrice: "47250.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 250kW / Heavy duty 200kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/148fbf649cfd25f3.jpg",
+    url: "https://images.toastduck.com/ACS880/c2559d2b6b5be340d8f574966dcf15a48121f60a10b5e86bf72c5d2074369517.avif",
   },
   {
     orderId: "3ABD00037802-D",
@@ -181,7 +173,7 @@ const list = [
     price: "7900.00",
     showPrice: "4740.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 0.75kW / Heavy duty 0.55kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037803-D",
@@ -189,7 +181,7 @@ const list = [
     price: "8260.00",
     showPrice: "4956.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 1.1kW / Heavy duty 0.75kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037804-D",
@@ -197,7 +189,7 @@ const list = [
     price: "8540.00",
     showPrice: "5124.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 1.5kW / Heavy duty 1.1kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037805-D",
@@ -205,7 +197,7 @@ const list = [
     price: "9480.00",
     showPrice: "5688.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 2.2kW / Heavy duty 1.5kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037806-D",
@@ -213,7 +205,7 @@ const list = [
     price: "9870.00",
     showPrice: "5922.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 3kW / Heavy duty 2.2kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037807-D",
@@ -221,7 +213,7 @@ const list = [
     price: "10510.00",
     showPrice: "6306.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 4kW / Heavy duty 3kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037808-D",
@@ -229,7 +221,7 @@ const list = [
     price: "11840.00",
     showPrice: "7104.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 5.5kW / Heavy duty 4kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037809-D",
@@ -237,7 +229,7 @@ const list = [
     price: "12960.00",
     showPrice: "7776.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 7.5kW / Heavy duty 5.5kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037810-D",
@@ -245,7 +237,7 @@ const list = [
     price: "13340.00",
     showPrice: "8004.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 11kW / Heavy duty 7.5kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037811-D",
@@ -253,7 +245,7 @@ const list = [
     price: "15310.00",
     showPrice: "9186.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 15kW / Heavy duty 11kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037812-D",
@@ -261,7 +253,7 @@ const list = [
     price: "17750.00",
     showPrice: "10650.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 18.5kW / Heavy duty 15kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037851-D",
@@ -269,7 +261,7 @@ const list = [
     price: "21130.00",
     showPrice: "12678.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 22kW / Heavy duty 19kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037852-D",
@@ -277,7 +269,7 @@ const list = [
     price: "24040.00",
     showPrice: "14424.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 30kW / Heavy duty 22kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037853-D",
@@ -285,7 +277,7 @@ const list = [
     price: "24960.00",
     showPrice: "14976.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 37kW / Heavy duty 30kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037854-D",
@@ -293,7 +285,7 @@ const list = [
     price: "28360.00",
     showPrice: "17016.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 45kW / Heavy duty 37kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037855-D",
@@ -301,7 +293,7 @@ const list = [
     price: "33130.00",
     showPrice: "19878.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 55kW / Heavy duty 45kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037856-D",
@@ -309,7 +301,7 @@ const list = [
     price: "36980.00",
     showPrice: "22188.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 75kW / Heavy duty 55kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037857-D",
@@ -317,7 +309,7 @@ const list = [
     price: "42720.00",
     showPrice: "25632.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 90kW / Heavy duty 75kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037858-D",
@@ -325,7 +317,7 @@ const list = [
     price: "49950.00",
     showPrice: "29970.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 110kW / Heavy duty 90kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037859-D",
@@ -333,7 +325,7 @@ const list = [
     price: "52850.00",
     showPrice: "31710.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 132kW / Heavy duty 110kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/40193fa6e440fadd.jpg",
+    url: "https://images.toastduck.com/ACS880/c2559d2b6b5be340d8f574966dcf15a48121f60a10b5e86bf72c5d2074369517.avif",
   },
   {
     orderId: "3ABD00037860-D",
@@ -341,7 +333,7 @@ const list = [
     price: "64760.00",
     showPrice: "38856.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 160kW / Heavy duty 132kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/40193fa6e440fadd.jpg",
+    url: "https://images.toastduck.com/ACS880/c2559d2b6b5be340d8f574966dcf15a48121f60a10b5e86bf72c5d2074369517.avif",
   },
   {
     orderId: "3ABD00037861-D",
@@ -349,7 +341,7 @@ const list = [
     price: "76330.00",
     showPrice: "45798.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 200kW / Heavy duty 200kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00037862-D",
@@ -357,7 +349,7 @@ const list = [
     price: "99960.00",
     showPrice: "59976.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 250kW / Heavy duty 200kW | Number of phases: Three-phase | Power supply voltage: AC380-500V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00039309-D",
@@ -365,7 +357,7 @@ const list = [
     price: "97850.00",
     showPrice: "58710.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 250kW / Heavy duty 200kW | Number of phases: Three-phase | Power supply voltage: AC380-415V",
-    url: "https://images.toastduck.com/033a01!450450.jpg",
+    url: "https://images.toastduck.com/ACS880/83c23f785d44840ec5480a315a9895a56c5d4c560f9618fe6f9477787ad9901d.jpg",
   },
   {
     orderId: "3ABD00039310-D",
@@ -373,7 +365,7 @@ const list = [
     price: "119100.00",
     showPrice: "71460.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 315kW / Heavy duty 200kW | Number of phases: Three-phase | Power supply voltage: AC380-500V",
-    url: "https://images.toastduck.com/011a01!450450.jpg",
+    url: "https://images.toastduck.com/ACS880/65a312fc3a7c33672c400a0c38926994a797595b76a80a2d6126020345ca12a5.jpg",
   },
   {
     orderId: "3ABD00039311-D",
@@ -381,7 +373,7 @@ const list = [
     price: "131470.00",
     showPrice: "78882.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 315kW / Heavy duty 250kW | Number of phases: Three-phase | Power supply voltage: AC380-500V",
-    url: "https://images.toastduck.com/011a01!450450.jpg",
+    url: "https://images.toastduck.com/ACS880/65a312fc3a7c33672c400a0c38926994a797595b76a80a2d6126020345ca12a5.jpg",
   },
   {
     orderId: "3ABD00039334-D",
@@ -389,7 +381,7 @@ const list = [
     price: "137400.00",
     showPrice: "82440.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 315kW / Heavy duty 250kW | Number of phases: Three-phase | Power supply voltage: AC380-415V",
-    url: "https://images.toastduck.com/037a01!450450.jpg",
+    url: "https://images.toastduck.com/ACS880/7eb1ca9e770564618b88af9c414dea8622413af98b6255fe6d3a0f016d6c4bd8.jpg",
   },
   {
     orderId: "3ABD00039336-D",
@@ -397,7 +389,7 @@ const list = [
     price: "145980.00",
     showPrice: "87588.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 400kW / Heavy duty 250kW | Number of phases: Three-phase | Power supply voltage: AC380-500V",
-    url: "https://images.toastduck.com/011a01!450450.jpg",
+    url: "https://images.toastduck.com/ACS880/65a312fc3a7c33672c400a0c38926994a797595b76a80a2d6126020345ca12a5.jpg",
   },
   {
     orderId: "3ABD00039335-D",
@@ -405,7 +397,7 @@ const list = [
     price: "172090.00",
     showPrice: "103254.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 355kW / Heavy duty 250kW | Number of phases: Three-phase | Power supply voltage: AC380-415V",
-    url: "https://images.toastduck.com/011a01!450450.jpg",
+    url: "https://images.toastduck.com/ACS880/65a312fc3a7c33672c400a0c38926994a797595b76a80a2d6126020345ca12a5.jpg",
   },
   {
     orderId: "3ABD00039337-D",
@@ -413,7 +405,7 @@ const list = [
     price: "184650.00",
     showPrice: "110790.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 450kW / Heavy duty 315kW | Number of phases: Three-phase | Power supply voltage: AC380-500V",
-    url: "https://images.toastduck.com/011a01!450450.jpg",
+    url: "https://images.toastduck.com/ACS880/65a312fc3a7c33672c400a0c38926994a797595b76a80a2d6126020345ca12a5.jpg",
   },
   {
     orderId: "3ABD00039364-D",
@@ -421,7 +413,7 @@ const list = [
     price: "215580.00",
     showPrice: "129348.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 400kW / Heavy duty 315kW | Number of phases: Three-phase | Power supply voltage: AC380-415V",
-    url: "https://images.toastduck.com/038a01!450450.jpg",
+    url: "https://images.toastduck.com/ACS880/8a16b012141195ca287843a61cb43eb514e2e72b7f46cfaf51dc34275ee86287.jpg",
   },
   {
     orderId: "3ABD00039365-D",
@@ -429,7 +421,7 @@ const list = [
     price: "223910.00",
     showPrice: "134346.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 500kW / Heavy duty 400kW | Number of phases: Three-phase | Power supply voltage: AC380-500V",
-    url: "https://images.toastduck.com/011a01!450450.jpg",
+    url: "https://images.toastduck.com/ACS880/65a312fc3a7c33672c400a0c38926994a797595b76a80a2d6126020345ca12a5.jpg",
   },
   {
     orderId: "3ABD00039382-D",
@@ -437,7 +429,7 @@ const list = [
     price: "244880.00",
     showPrice: "146928.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 450kW / Heavy duty 355kW | Number of phases: Three-phase | Power supply voltage: AC380-415V",
-    url: "https://images.toastduck.com/011a01!450450.jpg",
+    url: "https://images.toastduck.com/ACS880/65a312fc3a7c33672c400a0c38926994a797595b76a80a2d6126020345ca12a5.jpg",
   },
   {
     orderId: "3ABD00039384-D",
@@ -445,7 +437,7 @@ const list = [
     price: "257160.00",
     showPrice: "154296.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 560kW / Heavy duty 450kW | Number of phases: Three-phase | Power supply voltage: AC380-500V",
-    url: "https://images.toastduck.com/011a01!450450.jpg",
+    url: "https://images.toastduck.com/ACS880/65a312fc3a7c33672c400a0c38926994a797595b76a80a2d6126020345ca12a5.jpg",
   },
   {
     orderId: "3ABD00039383-D",
@@ -453,7 +445,7 @@ const list = [
     price: "275530.00",
     showPrice: "165318.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 500kW / Heavy duty 400kW | Number of phases: Three-phase | Power supply voltage: AC380-415V",
-    url: "https://images.toastduck.com/039a01!450450.jpg",
+    url: "https://images.toastduck.com/ACS880/8a16b012141195ca287843a61cb43eb514e2e72b7f46cfaf51dc34275ee86287.jpg",
   },
   {
     orderId: "3ABD00039385-D",
@@ -461,7 +453,7 @@ const list = [
     price: "289050.00",
     showPrice: "173430.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 560kW / Heavy duty 500kW | Number of phases: Three-phase | Power supply voltage: AC380-500V",
-    url: "https://images.toastduck.com/011a01!450450.jpg",
+    url: "https://images.toastduck.com/ACS880/65a312fc3a7c33672c400a0c38926994a797595b76a80a2d6126020345ca12a5.jpg",
   },
   {
     orderId: "3ABD00035960-D",
@@ -469,7 +461,7 @@ const list = [
     price: "6950.00",
     showPrice: "4170.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 1.5kW / Heavy duty 1.1kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/790db772d8fbad4e.jpg",
+    url: "https://images.toastduck.com/ACS880/5cee2a891eead527343db883d43bdb9379dc32a6f4213be7d32fa11bd4ecc4ee.avif",
   },
   {
     orderId: "3ABD00035948-D",
@@ -477,7 +469,7 @@ const list = [
     price: "20000.00",
     showPrice: "12000.00",
     remark: "Series: ACS880 | Rated motor power: Light duty 37kW / Heavy duty 30kW | Number of phases: Three-phase | Power supply voltage: AC380-415V | Application type: General purpose",
-    url: "https://images.toastduck.com/40193fa6e440fadd.jpg",
+    url: "https://images.toastduck.com/ACS880/c2559d2b6b5be340d8f574966dcf15a48121f60a10b5e86bf72c5d2074369517.avif",
   },
 ];
 export default list;
