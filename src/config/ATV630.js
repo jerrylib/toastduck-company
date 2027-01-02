@@ -5,7 +5,7 @@ const list = [
     price: "7705.13",
     showPrice: "3467.31",
     remark: "Series: ATV630 | Power supply voltage: 380-480V",
-    url: "https://images.toastduck.com/0711320320669813.jpg",
+    url: "https://images.toastduck.com/ATV630/21cc75d0289f61434bfe9337d6ed98d940a629801761b5a1e71a3963ba4f5abc.avif",
   },
   {
     orderId: "ATV630D11N4",
@@ -13,7 +13,7 @@ const list = [
     price: "9647.43",
     showPrice: "4341.34",
     remark: "Series: ATV630 | Rated motor power: Light duty 11kW / Heavy duty 7.5kW | Number of phases: Three-phase | Power supply voltage: AC380-480V | Application type: General purpose",
-    url: "https://images.toastduck.com/ec8b18238ceefda4.png",
+    url: "https://images.toastduck.com/ATV630/2239a96270d9a9b68bdbc030aeb91e3baa8de26561fc487b056aa62263ba0817.avif",
   },
   {
     orderId: "ATV630D37N4",
@@ -21,7 +21,7 @@ const list = [
     price: "20829.01",
     showPrice: "9373.06",
     remark: "Series: ATV630 | Rated motor power: Light duty 37kW / Heavy duty 30kW | Number of phases: Three-phase | Power supply voltage: AC380-480V | Application type: General purpose",
-    url: "https://images.toastduck.com/331916f6ba5d58d2.png",
+    url: "https://images.toastduck.com/ATV630/c01d3eb4a46c02ebb838de208fb105e8aae56b40b873e1c15a62155562fd43e5.avif",
   },
   {
     orderId: "ATV630D15N4",
@@ -29,7 +29,7 @@ const list = [
     price: "12320.62",
     showPrice: "5544.27",
     remark: "Series: ATV630 | Rated motor power: Light duty 15kW / Heavy duty 11kW | Number of phases: Three-phase | Power supply voltage: AC380-480V | Application type: General purpose",
-    url: "https://images.toastduck.com/9f72fc8db6b089b8.png",
+    url: "https://images.toastduck.com/ATV630/b03a063c302610823ad4dde1ad79e304b5b22e3c8e77f6da9e52b8adc0241b79.avif",
   },
   {
     orderId: "ATV630D45N4",
@@ -37,7 +37,7 @@ const list = [
     price: "24049.17",
     showPrice: "10822.13",
     remark: "Series: ATV630 | Rated motor power: Light duty 45kW / Heavy duty 37kW | Number of phases: Three-phase | Power supply voltage: AC380-480V | Application type: General purpose",
-    url: "https://images.toastduck.com/b117f8163481dc72.png",
+    url: "https://images.toastduck.com/ATV630/c01d3eb4a46c02ebb838de208fb105e8aae56b40b873e1c15a62155562fd43e5.avif",
   },
   {
     orderId: "ATV630D55N4",
@@ -45,7 +45,7 @@ const list = [
     price: "29255.53",
     showPrice: "13164.98",
     remark: "Series: ATV630 | Rated motor power: Light duty 55kW / Heavy duty 45kW | Number of phases: Three-phase | Power supply voltage: AC380-480V | Application type: General purpose",
-    url: "https://images.toastduck.com/7713d761336eade7.png",
+    url: "https://images.toastduck.com/ATV630/5bd473de032d03f4128a396baf80a7e244f87ff9f4a033f42a1e336addcc8b1e.avif",
   },
   {
     orderId: "ATV630D90N4",
@@ -53,7 +53,7 @@ const list = [
     price: "46948.62",
     showPrice: "21126.88",
     remark: "Series: ATV630 | Rated motor power: Light duty 90kW / Heavy duty 75kW | Number of phases: Three-phase | Power supply voltage: AC380-480V | Application type: General purpose",
-    url: "https://images.toastduck.com/0d49be9c58a60793.png",
+    url: "https://images.toastduck.com/ATV630/5bd473de032d03f4128a396baf80a7e244f87ff9f4a033f42a1e336addcc8b1e.avif",
   },
   {
     orderId: "ATV630U15N4",
@@ -61,7 +61,7 @@ const list = [
     price: "6345.40",
     showPrice: "2855.43",
     remark: "Series: ATV630 | Power supply voltage: 380-480V",
-    url: "https://images.toastduck.com/0711320320669813.jpg",
+    url: "https://images.toastduck.com/ATV630/21cc75d0289f61434bfe9337d6ed98d940a629801761b5a1e71a3963ba4f5abc.avif",
   },
   {
     orderId: "ATV630U75N4",
@@ -69,7 +69,7 @@ const list = [
     price: "8806.20",
     showPrice: "3962.79",
     remark: "Series: ATV630 | Power supply voltage: 380-480V",
-    url: "https://images.toastduck.com/071132032043d7f2.jpg",
+    url: "https://images.toastduck.com/ATV630/845ad5c8d4833b83cef18c18767a775308c527b2fb0fd222646f97b06b51ebcb.avif",
   },
 ];
 export default list;

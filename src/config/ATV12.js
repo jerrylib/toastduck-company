@@ -1,27 +1,11 @@
 const list = [
   {
-    orderId: "ATV12H075M2",
-    model: "ATV12H075M2",
-    price: "1486.68",
-    showPrice: "706.18",
-    remark: "Series: ATV12 | Rated motor power: 0.75kW | Number of phases: Single-phase | Power supply voltage: AC200-240V | Application type: For small machinery",
-    url: "https://images.toastduck.com/6992d8d9b6632d36.png",
-  },
-  {
-    orderId: "ATV12HU15M2",
-    model: "ATV12HU15M2",
-    price: "1948.23",
-    showPrice: "925.41",
-    remark: "Series: ATV12 | Rated motor power: 1.5kW | Number of phases: Single-phase | Power supply voltage: AC200-240V | Application type: For small machinery",
-    url: "https://images.toastduck.com/91d95a43f57e65fb.png",
-  },
-  {
     orderId: "ATV12H037F1",
     model: "ATV12H037F1",
     price: "1521.09",
     showPrice: "722.52",
     remark: "Series: ATV12 | Rated motor power: 0.37kW | Number of phases: Single-phase | Power supply voltage: AC100-120V | Application type: For small machinery",
-    url: "https://images.toastduck.com/0d3e519021d107b4.png",
+    url: "https://images.toastduck.com/ATV12/cc7b1931bc333751001572076f8ed4b034ec98f96b57825a1f7df7112175c162.avif",
   },
   {
     orderId: "ATV12H075F1",
@@ -29,7 +13,7 @@ const list = [
     price: "1733.48",
     showPrice: "823.40",
     remark: "Series: ATV12 | Rated motor power: 0.75kW | Number of phases: Single-phase | Power supply voltage: AC100-120V | Application type: For small machinery",
-    url: "https://images.toastduck.com/5cd384d89c299b9f.png",
+    url: "https://images.toastduck.com/ATV12/1d6f0d00a5426c5d8259942e0046888c718009dc64b9bbe732697fc10b55b6cd.avif",
   },
   {
     orderId: "ATV12H018M2",
@@ -37,7 +21,7 @@ const list = [
     price: "1273.11",
     showPrice: "604.73",
     remark: "Series: ATV12 | Rated motor power: 0.18kW | Number of phases: Single-phase | Power supply voltage: AC200-240V | Application type: For small machinery",
-    url: "https://images.toastduck.com/b264f3f81c281424.png",
+    url: "https://images.toastduck.com/ATV12/22140b68edf48cf65f76e28f7f013e5b8443e285d9e52667ff8c35a8031a2dcc.avif",
   },
   {
     orderId: "ATV12H037M2",
@@ -45,7 +29,7 @@ const list = [
     price: "1392.95",
     showPrice: "661.65",
     remark: "Series: ATV12 | Rated motor power: 0.37kW | Number of phases: Single-phase | Power supply voltage: AC200-240V | Application type: For small machinery",
-    url: "https://images.toastduck.com/8027687e49188a4d.png",
+    url: "https://images.toastduck.com/ATV12/22140b68edf48cf65f76e28f7f013e5b8443e285d9e52667ff8c35a8031a2dcc.avif",
   },
   {
     orderId: "ATV12H055M2",
@@ -53,7 +37,23 @@ const list = [
     price: "1434.48",
     showPrice: "681.38",
     remark: "Series: ATV12 | Rated motor power: 0.55kW | Number of phases: Single-phase | Power supply voltage: AC200-240V | Application type: For small machinery",
-    url: "https://images.toastduck.com/65f97bad445d698c.png",
+    url: "https://images.toastduck.com/ATV12/a0e6ad8c45e80757383a86e5604842bc7a12ef80b9590ebb1f5b926f04a9eec2.avif",
+  },
+  {
+    orderId: "ATV12H075M2",
+    model: "ATV12H075M2",
+    price: "1486.68",
+    showPrice: "706.18",
+    remark: "Series: ATV12 | Rated motor power: 0.75kW | Number of phases: Single-phase | Power supply voltage: AC200-240V | Application type: For small machinery",
+    url: "https://images.toastduck.com/ATV12/a0e6ad8c45e80757383a86e5604842bc7a12ef80b9590ebb1f5b926f04a9eec2.avif",
+  },
+  {
+    orderId: "ATV12HU15M2",
+    model: "ATV12HU15M2",
+    price: "1948.23",
+    showPrice: "925.41",
+    remark: "Series: ATV12 | Rated motor power: 1.5kW | Number of phases: Single-phase | Power supply voltage: AC200-240V | Application type: For small machinery",
+    url: "https://images.toastduck.com/ATV12/1d6f0d00a5426c5d8259942e0046888c718009dc64b9bbe732697fc10b55b6cd.avif",
   },
   {
     orderId: "ATV12HU22M2",
@@ -61,7 +61,7 @@ const list = [
     price: "2408.60",
     showPrice: "1144.08",
     remark: "Series: ATV12 | Rated motor power: 2.2kW | Number of phases: Single-phase | Power supply voltage: AC200-240V | Application type: For small machinery",
-    url: "https://images.toastduck.com/ad57672474f2e884.png",
+    url: "https://images.toastduck.com/ATV12/1d6f0d00a5426c5d8259942e0046888c718009dc64b9bbe732697fc10b55b6cd.avif",
   },
   {
     orderId: "ATV12H037M2X",
@@ -69,7 +69,7 @@ const list = [
     price: "1392.95",
     showPrice: "661.65",
     remark: "Series: ATV12 | Rated motor power: 0.37kW | Number of phases: Single-phase | Power supply voltage: AC200-240V | Application type: For small machinery",
-    url: "https://images.toastduck.com/4051f947eeb2ab15.png",
+    url: "https://images.toastduck.com/ATV12/83b814ce8f9e9b0f790dfa852ae07b77d0b4c9ae31cd040b6031631c40767a95.avif",
   },
   {
     orderId: "ATV12H075M2X",
@@ -77,15 +77,7 @@ const list = [
     price: "1486.68",
     showPrice: "706.18",
     remark: "Series: ATV12 | Rated motor power: 0.75kW | Number of phases: Single-phase | Power supply voltage: AC200-240V | Application type: For small machinery",
-    url: "https://images.toastduck.com/11e72c12c9e80a01.png",
-  },
-  {
-    orderId: "ATV12H037M3",
-    model: "ATV12H037M3",
-    price: "1273.11",
-    showPrice: "604.73",
-    remark: "Series: ATV12 | Rated motor power: 0.37kW | Number of phases: Three-phase | Power supply voltage: AC200-240V | Application type: For small machinery",
-    url: "https://images.toastduck.com/e5fd25147e348d08.png",
+    url: "https://images.toastduck.com/ATV12/246c4394c13578455326140bcea78bd133a4dc7c997a7926a7dc5beeefa98161.avif",
   },
   {
     orderId: "ATV12H075M3",
@@ -93,7 +85,7 @@ const list = [
     price: "1417.87",
     showPrice: "673.49",
     remark: "Series: ATV12 | Rated motor power: 0.75kW | Number of phases: Three-phase | Power supply voltage: AC200-240V | Application type: For small machinery",
-    url: "https://images.toastduck.com/0c426b7978d5a00d.png",
+    url: "https://images.toastduck.com/ATV12/a0e6ad8c45e80757383a86e5604842bc7a12ef80b9590ebb1f5b926f04a9eec2.avif",
   },
 ];
 export default list;
